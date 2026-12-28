@@ -283,7 +283,9 @@
   }
 
   function formatLikes(n) {
-    try { return Number(n).toLocaleString('ru-RU'); } catch (e) { return String(n); }
+    const v = Number(n);
+    if (!Number.isFinite(v)) return String(n);
+    try { return v.toLocaleString('ru-RU'); } catch (e) { return String(v); }
   }
 
   function pluralLikes(n) {
