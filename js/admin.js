@@ -415,7 +415,7 @@
         targetCat.items.push(item);
       }
     } else {
-      item = { id: uid(), name: '', desc: '', price: 0, volume: '', badges: [], image: null, available: true };
+      item = { id: uid(), name: '', desc: '', price: 0, volume: '', badges: [], image: null, available: true, likeable: true };
       targetCat.items.push(item);
     }
 
