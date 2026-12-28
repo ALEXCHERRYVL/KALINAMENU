@@ -216,6 +216,40 @@
   function renderTabs(categories) {
     const track = document.getElementById('tabs-track');
     track.replaceChildren();
+
+    const favoriteTab = el('button', 'tab tab--favorites');
+    favoriteTab.type = 'button';
+    favoriteTab.setAttribute('role', 'tab');
+    favoriteTab.setAttribute('aria-selected', 'false');
+    favoriteTab.dataset.target = 'favorites';
+    favoriteTab.dataset.name = 'Избранное';
+    favoriteTab.dataset.count = '0';
+    const heart = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    heart.setAttribute('class', 'tab__heart');
+    heart.setAttribute('viewBox', '0 0 24 24');
+    heart.setAttribute('aria-hidden', 'true');
+    const heartPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    heartPath.setAttribute('d', 'M12 20.3s-7.6-4.6-9.2-9.4C1.7 7.6 3.9 4.5 7.1 4.5c2 0 3.6 1.1 4.9 3 1.3-1.9 2.9-3 4.9-3 3.2 0 5.4 3.1 4.3 6.4-1.6 4.8-9.2 9.4-9.2 9.4z');
+    heart.appendChild(heartPath);
+    favoriteTab.appendChild(heart);
+    favoriteTab.appendChild(el('span', null, 'Избранное'));
+    const favoriteCount = el('b', 'tab__count', '0');
+    favoriteCount.setAttribute('aria-hidden', 'true');
+    favoriteTab.appendChild(favoriteCount);
+    track.appendChild(favoriteTab);
+    favoritesTab = favoriteTab;
+    favoritesTabCount = favoriteCount;
+    favoriteTab.addEventListener('click', () => {
+      enterFavoritesView();
+      if (tabsController) tabsController.setActive('favorites');
+      const firstGroup = favoriteGroups.find((group) => !group.section.hidden);
+      const target = firstGroup ? firstGroup.section : favoritesEmpty;
+      if (!target) return;
+      const tabsH = document.getElementById('tabs').getBoundingClientRect().height;
+      const y = target.getBoundingClientRect().top + window.scrollY - tabsH - 12;
+      window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+    });
+
     categories.forEach((cat, i) => {
       const btn = el('button', 'tab', cat.name);
       btn.type = 'button';
@@ -227,6 +261,8 @@
       btn.addEventListener('click', () => {
         const target = document.getElementById('cat-' + cat.id);
         if (!target) return;
+        if (favoritesMode) leaveFavoritesView();
+        if (tabsController) tabsController.setActive('cat-' + cat.id);
         const tabsH = document.getElementById('tabs').getBoundingClientRect().height;
         const y = target.getBoundingClientRect().top + window.scrollY - tabsH - 12;
         window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
@@ -1001,101 +1037,112 @@
     renderCart();
   }
 
-  /* ---------- FAVORITES: избранное по разделам на основе лайков устройства ---------- */
+  /* ---------- FAVORITES: общая вкладка избранного по всему меню ---------- */
 
-  let favoriteSections = [];
+  let favoriteGroups = [];
+  let favoritesTab = null;
+  let favoritesTabCount = null;
+  let favoritesEmpty = null;
+  let favoritesMode = false;
+  let tabsController = null;
 
   function isItemLiked(id) {
     try { return localStorage.getItem(LIKE_STORAGE_PREFIX + id) === '1'; } catch (e) { return false; }
   }
 
-  function refreshFavorites(id) {
-    const active = document.activeElement;
-    favoriteSections.forEach((section) => {
-      if (id == null || section.entries.some((entry) => String(entry.item.id) === String(id))) {
-        section.refresh();
-        if (active && typeof active.closest === 'function') {
-          const item = active.closest('.item');
-          if (item && item.hidden) {
-            const fallback = section.empty && !section.empty.hidden ? section.showAll : section.favBtn;
-            fallback.focus({ preventScroll: true });
-          }
-        }
-      }
+  function favoriteIds() {
+    const ids = new Set();
+    favoriteGroups.forEach((group) => {
+      group.entries.forEach(({ item }) => {
+        if (!item.soldOut && item.available !== false && isItemLiked(item.id)) ids.add(String(item.id));
+      });
     });
+    return ids;
+  }
+
+  function updateFavoritesMeta(ids) {
+    const count = ids.size;
+    if (favoritesTab) {
+      favoritesTab.dataset.count = String(count);
+      favoritesTab.setAttribute('aria-label', 'Избранное по всему меню: ' + pluralPositions(count));
+    }
+    if (favoritesTabCount) favoritesTabCount.textContent = count > 99 ? '99+' : String(count);
+    if (favoritesMode) {
+      const nowName = document.getElementById('now-name');
+      const nowCount = document.getElementById('now-count');
+      if (nowName) nowName.textContent = 'Избранное';
+      if (nowCount) nowCount.textContent = pluralPositions(count);
+    }
+  }
+
+  function applyFavoritesView() {
+    const ids = favoriteIds();
+    favoriteGroups.forEach((group) => {
+      let visible = 0;
+      group.entries.forEach(({ item, node }) => {
+        const liked = ids.has(String(item.id));
+        node.hidden = favoritesMode && !liked;
+        if (liked) visible++;
+      });
+      group.section.hidden = favoritesMode && visible === 0;
+    });
+    if (favoritesEmpty) favoritesEmpty.hidden = !(favoritesMode && ids.size === 0);
+    updateFavoritesMeta(ids);
+    return ids;
+  }
+
+  function enterFavoritesView() {
+    favoritesMode = true;
+    applyFavoritesView();
+  }
+
+  function leaveFavoritesView() {
+    if (!favoritesMode) return;
+    favoritesMode = false;
+    applyFavoritesView();
+  }
+
+  function refreshFavorites() {
+    const active = document.activeElement;
+    const wasFavorites = favoritesMode;
+    const ids = applyFavoritesView();
+    if (wasFavorites && active && typeof active.closest === 'function') {
+      const item = active.closest('.item');
+      if (item && item.hidden) {
+        const fallback = (favoritesEmpty && !favoritesEmpty.hidden && favoritesEmpty.querySelector('button')) || favoritesTab;
+        if (fallback) fallback.focus({ preventScroll: true });
+      }
+    }
+    if (wasFavorites && ids.size === 0 && favoritesEmpty) {
+      const tabsH = document.getElementById('tabs').getBoundingClientRect().height;
+      const y = favoritesEmpty.getBoundingClientRect().top + window.scrollY - tabsH - 12;
+      window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+    }
   }
 
   function setupFavorites() {
-    window.addEventListener(LIKE_STATE_EVENT, (event) => {
-      const id = event.detail && event.detail.id;
-      if (id != null) refreshFavorites(id);
-    });
+    window.addEventListener(LIKE_STATE_EVENT, () => refreshFavorites());
   }
 
-  function createFavoritesControl(cat, entries) {
-    const bar = el('div', 'section-filters');
-    bar.setAttribute('role', 'group');
-    bar.setAttribute('aria-label', 'Показ позиций раздела «' + cat.name + '»: все или избранное');
-
-    const allBtn = el('button', 'fav-tab', 'Все');
-    allBtn.type = 'button';
-    allBtn.setAttribute('aria-pressed', 'true');
-    allBtn.setAttribute('aria-label', 'Все позиции раздела «' + cat.name + '»');
-
-    const favBtn = el('button', 'fav-tab fav-tab--favorite');
-    favBtn.type = 'button';
-    favBtn.setAttribute('aria-pressed', 'false');
-    const heart = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    heart.setAttribute('class', 'fav-tab__heart');
-    heart.setAttribute('viewBox', '0 0 24 24');
-    heart.setAttribute('aria-hidden', 'true');
-    const hp = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    hp.setAttribute('d', 'M12 20.3s-7.6-4.6-9.2-9.4C1.7 7.6 3.9 4.5 7.1 4.5c2 0 3.6 1.1 4.9 3 1.3-1.9 2.9-3 4.9-3 3.2 0 5.4 3.1 4.3 6.4-1.6 4.8-9.2 9.4-9.2 9.4z');
-    heart.appendChild(hp);
-    favBtn.appendChild(heart);
-    favBtn.appendChild(el('span', 'fav-tab__label', 'Избранное'));
-    const countNode = el('b', 'fav-tab__count', '0');
-    countNode.setAttribute('aria-hidden', 'true');
-    favBtn.appendChild(countNode);
-    bar.append(allBtn, favBtn);
-
-    const empty = el('div', 'section-favorites-empty');
-    empty.hidden = true;
-    empty.appendChild(el('p', 'section-favorites-empty__title', 'В избранном пока пусто'));
-    empty.appendChild(el('p', 'section-favorites-empty__text', 'Нажмите ♥ у позиции — она появится здесь только на вашем устройстве.'));
-    const showAll = el('button', 'section-favorites-empty__btn', 'Показать все позиции');
-    showAll.type = 'button';
-    empty.appendChild(showAll);
-
-    const state = {
-      entries, bar, empty, allBtn, favBtn, countNode, showAll, mode: 'all',
-      refresh: null
-    };
-
-    const apply = () => {
-      const liked = new Set(entries
-        .filter((entry) => !entry.item.soldOut && isItemLiked(entry.item.id))
-        .map((entry) => String(entry.item.id)));
-      entries.forEach((entry) => { entry.node.hidden = state.mode === 'fav' && !liked.has(String(entry.item.id)); });
-      countNode.textContent = String(liked.size);
-      allBtn.setAttribute('aria-pressed', state.mode === 'all' ? 'true' : 'false');
-      favBtn.setAttribute('aria-pressed', state.mode === 'fav' ? 'true' : 'false');
-      favBtn.setAttribute('aria-label', 'Избранное в разделе «' + cat.name + '»: ' + pluralPositions(liked.size));
-      empty.hidden = !(state.mode === 'fav' && liked.size === 0);
-    };
-    state.refresh = apply;
-
-    allBtn.addEventListener('click', () => { state.mode = 'all'; apply(); });
-    favBtn.addEventListener('click', () => { state.mode = 'fav'; apply(); });
-    showAll.addEventListener('click', () => {
-      state.mode = 'all';
-      apply();
-      allBtn.focus({ preventScroll: true });
+  function buildFavoritesEmpty() {
+    const box = el('div', 'favorites-empty');
+    box.hidden = true;
+    const icon = el('span', 'favorites-empty__icon');
+    icon.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3s-7.6-4.6-9.2-9.4C1.7 7.6 3.9 4.5 7.1 4.5c2 0 3.6 1.1 4.9 3 1.3-1.9 2.9-3 4.9-3 3.2 0 5.4 3.1 4.3 6.4-1.6 4.8-9.2 9.4-9.2 9.4z"/></svg>';
+    box.appendChild(icon);
+    box.appendChild(el('p', 'favorites-empty__title', 'В избранном пока пусто'));
+    box.appendChild(el('p', 'favorites-empty__text', 'Нажмите ♥ у любой позиции — она появится здесь. Избранное сохраняется на вашем устройстве.'));
+    const all = el('button', 'favorites-empty__btn', 'Перейти ко всему меню');
+    all.type = 'button';
+    all.addEventListener('click', () => {
+      const first = document.querySelector('.tab:not(.tab--favorites)');
+      if (first) {
+        first.click();
+        first.focus({ preventScroll: true });
+      }
     });
-
-    favoriteSections.push(state);
-    apply();
-    return { bar, empty };
+    box.appendChild(all);
+    return box;
   }
 
   function renderItem(item) {
@@ -1164,7 +1211,8 @@
     const main = document.getElementById('menu');
     main.replaceChildren();
     cartControls = new Map();
-    favoriteSections = [];
+    favoriteGroups = [];
+    favoritesEmpty = null;
 
     let num = 0;
     categories.forEach((cat) => {
@@ -1198,12 +1246,14 @@
         list.appendChild(node);
         entries.push({ item: it, node });
       });
-      const favorites = createFavoritesControl(cat, entries);
-      section.appendChild(favorites.bar);
       section.appendChild(list);
-      section.appendChild(favorites.empty);
+      favoriteGroups.push({ id: cat.id, section, entries });
       main.appendChild(section);
     });
+
+    favoritesEmpty = buildFavoritesEmpty();
+    main.appendChild(favoritesEmpty);
+    applyFavoritesView();
   }
 
   /* ---------- behaviour ---------- */
@@ -1251,7 +1301,7 @@
       if (id === current) return;
       current = id;
 
-      const activeTab = tabs.find((t) => t.dataset.target === id) || tabs[0];
+      const activeTab = tabs.find((t) => t.dataset.target === id) || tabs.find((t) => !t.classList.contains('tab--favorites')) || tabs[0];
       tabs.forEach((t) => {
         t.setAttribute('aria-selected', t === activeTab ? 'true' : 'false');
       });
@@ -1263,13 +1313,20 @@
       }
 
       if (activeTab && track) {
-        const left = activeTab.offsetLeft - (track.clientWidth - activeTab.offsetWidth) / 2;
-        track.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+        const tabRect = activeTab.getBoundingClientRect();
+        const trackRect = track.getBoundingClientRect();
+        const edge = 10;
+        if (tabRect.left < trackRect.left + edge) {
+          track.scrollBy({ left: tabRect.left - trackRect.left - edge, behavior: 'smooth' });
+        } else if (tabRect.right > trackRect.right - edge) {
+          track.scrollBy({ left: tabRect.right - trackRect.right + edge, behavior: 'smooth' });
+        }
       }
     };
 
     const update = () => {
       raf = 0;
+      if (favoritesMode) return;
       const tabsBottom = document.getElementById('tabs').getBoundingClientRect().bottom;
       let activeId = sections[0].id;
       for (const s of sections) {
@@ -1285,6 +1342,12 @@
       if (!raf) raf = requestAnimationFrame(update);
     }, { passive: true });
     window.addEventListener('resize', update, { passive: true });
+    tabsController = {
+      setActive(id) {
+        current = '';
+        setActive(id);
+      }
+    };
     update();
   }
 
