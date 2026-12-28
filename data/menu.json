@@ -1,5 +1,5 @@
 {
-  "version": 8,
+  "version": 9,
   "updated": "2026-12-29",
   "theme": {
     "accent": "#C8102E",
@@ -51,8 +51,7 @@
           ],
           "image": null,
           "available": true,
-          "likeable": true,
-          "likes": 1284
+          "likeable": true
         },
         {
           "id": "s2",

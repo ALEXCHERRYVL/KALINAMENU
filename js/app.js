@@ -239,7 +239,7 @@
   /* ---------- Like Burst: сердце с искрами и счётчиком ---------- */
 
   const LIKE_API = 'https://abacus.jasoncameron.dev';
-  const LIKE_NS = 'cherry-kalina-menu';
+  const LIKE_NS = 'cherry-kalina-menu-v2';
   let likeToastTimer = 0;
 
   /* Общий для всех кнопок предохранитель: не чаще одного запроса к Abacus
@@ -314,11 +314,11 @@
 
   function createLikeButton(item) {
     const base = Number.isFinite(Number(item.likes)) ? Math.max(0, Math.round(Number(item.likes))) : 0;
-    const key = 'cherry.likes.v2.' + item.id;
+    const key = 'cherry.likes.v3.' + item.id;
     const upKey = item.id + '-up';
     const downKey = item.id + '-down';
     const COLORS = ['#FF4D6D', '#FF9F0A', '#FFD23F', '#34D17A', '#3EC9FF', '#C69BFF', '#FF6AD5', '#FF4D6D'];
-    const NUM_H = 20;
+    const NUM_H = 14;
     const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('fx-off');
 
     let on = false;
@@ -409,7 +409,7 @@
       const k = Math.max(0, Math.min(1, bt / 0.55));
       const e = 1 - Math.pow(1 - k, 3);
       dots.forEach((d, i) => {
-        const r = 10 + e * (22 + (i % 2) * 6);
+        const r = 6 + e * (16 + (i % 2) * 4);
         const a = i / dots.length * Math.PI * 2 + 0.2;
         d.style.opacity = k >= 1 ? '0' : (1 - k * k).toFixed(3);
         d.style.transform = 'translate(' + (Math.cos(a) * r).toFixed(2) + 'px,' + (Math.sin(a) * r).toFixed(2) + 'px) scale(' + (1 - 0.7 * k).toFixed(3) + ')';
@@ -700,12 +700,11 @@
     };
 
     if (likeable) {
-      const wrap = el('div', 'item__row item__row--like');
-      if (item.image) wrap.appendChild(makeThumb());
-      wrap.appendChild(createLikeButton(item));
-      wrap.appendChild(body);
-      li.appendChild(wrap);
-    } else if (item.image) {
+      const likeTop = el('div', 'item__like-top');
+      likeTop.appendChild(createLikeButton(item));
+      li.appendChild(likeTop);
+    }
+    if (item.image) {
       const row = el('div', 'item__row');
       row.appendChild(makeThumb());
       row.appendChild(body);
