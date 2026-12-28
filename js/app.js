@@ -1259,23 +1259,74 @@
   /* ---------- behaviour ---------- */
 
   function setupReveal() {
-    const items = document.querySelectorAll('.item');
+    const items = Array.from(document.querySelectorAll('.item'));
     if (!('IntersectionObserver' in window)) {
       items.forEach((i) => i.classList.add('is-in'));
       return;
     }
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting) {
-          e.target.classList.add('is-in');
-          io.unobserve(e.target);
-        }
-      });
-    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.08 });
-    items.forEach((i, idx) => {
-      i.style.transitionDelay = Math.min(idx % 7, 6) * 35 + 'ms';
-      io.observe(i);
+    items.forEach((item, idx) => {
+      item.style.transitionDelay = Math.min(idx % 7, 6) * 35 + 'ms';
     });
+
+    let io = null;
+    const reveal = () => {
+      if (io) io.disconnect();
+      items.forEach((item) => item.classList.remove('is-in'));
+      io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add('is-in');
+            io.unobserve(e.target);
+          }
+        });
+      }, { rootMargin: '0px 0px -6% 0px', threshold: 0.08 });
+      items.forEach((item) => io.observe(item));
+    };
+    reveal();
+
+    /* Достигли низа — «взводим» эффект. Как только гость начинает
+       подниматься вверх, все позиции снова получают стартовое состояние
+       и проявляются по мере появления в кадре. */
+    let lastY = window.scrollY;
+    let armed = window.innerHeight + lastY >= document.documentElement.scrollHeight - 4;
+    let raf = 0;
+    window.addEventListener('scroll', () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        const y = window.scrollY;
+        const atBottom = window.innerHeight + y >= document.documentElement.scrollHeight - 4;
+        if (atBottom) {
+          armed = true;
+        } else if (armed && y < lastY - 2) {
+          armed = false;
+          reveal();
+        }
+        lastY = y;
+      });
+    }, { passive: true });
+  }
+
+  function setupTopButton() {
+    const btn = document.getElementById('to-top');
+    if (!btn) return;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      btn.hidden = window.scrollY <= Math.max(360, window.innerHeight * 0.5);
+    };
+    window.addEventListener('scroll', () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    }, { passive: true });
+    window.addEventListener('resize', () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    }, { passive: true });
+    btn.addEventListener('click', () => {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+      if (location.hash && history.replaceState) history.replaceState(null, '', location.pathname + location.search);
+    });
+    update();
   }
 
   function pluralPositions(n) {
@@ -1377,6 +1428,7 @@
   async function boot() {
     showSkeleton(3);
     applyFx();
+    setupTopButton();
     setupFavorites();
     const fxBtn = document.getElementById('fx-toggle');
     if (fxBtn) {
