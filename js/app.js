@@ -240,7 +240,15 @@
 
   const LIKE_API = 'https://abacus.jasoncameron.dev';
   const LIKE_NS = 'cherry-kalina-menu-v2';
+  const LIKE_STORAGE_PREFIX = 'cherry.likes.v3.';
+  const LIKE_STATE_EVENT = 'cherry:like-state';
   let likeToastTimer = 0;
+
+  function emitLikeState(id, on) {
+    try {
+      window.dispatchEvent(new CustomEvent(LIKE_STATE_EVENT, { detail: { id: String(id), on: !!on } }));
+    } catch (e) {}
+  }
 
   /* Общий для всех кнопок предохранитель: не чаще одного запроса к Abacus
      раз в 400 мс, иначе при 72 позициях легко получить 429 (лимит сервиса —
@@ -314,7 +322,7 @@
 
   function createLikeButton(item) {
     const base = Number.isFinite(Number(item.likes)) ? Math.max(0, Math.round(Number(item.likes))) : 0;
-    const key = 'cherry.likes.v3.' + item.id;
+    const key = LIKE_STORAGE_PREFIX + item.id;
     const upKey = item.id + '-up';
     const downKey = item.id + '-down';
     const COLORS = ['#FF4D6D', '#FF9F0A', '#FFD23F', '#34D17A', '#3EC9FF', '#C69BFF', '#FF6AD5', '#FF4D6D'];
@@ -580,6 +588,7 @@
       btn.setAttribute('aria-pressed', on ? 'true' : 'false');
       btn.classList.toggle('is-liked', on);
       try { localStorage.setItem(key, next ? '1' : '0'); } catch (e) {}
+      emitLikeState(item.id, next);
 
       const optimistic = Math.max(0, shown + (next ? 1 : -1));
       if (displayed === null) showInstant(optimistic); else rollTo(optimistic);
@@ -634,6 +643,7 @@
         renderFx();
         showInstant(snapshot.displayed);
         try { localStorage.setItem(key, snapshot.on ? '1' : '0'); } catch (e) {}
+        emitLikeState(item.id, snapshot.on);
         showLikeToast(err && err.message === 'rate'
           ? 'Слишком много запросов. Попробуйте через несколько секунд'
           : 'Не удалось сохранить лайк. Проверьте соединение', true);
@@ -655,6 +665,7 @@
       bt = 9;
       renderFx();
       updateLabel();
+      emitLikeState(item.id, on);
       setTimeout(() => { if (active) refreshCounters(); }, 300);
     });
 
@@ -1035,6 +1046,103 @@
     renderCart();
   }
 
+  /* ---------- FAVORITES: избранное по разделам на основе лайков устройства ---------- */
+
+  let favoriteSections = [];
+
+  function isItemLiked(id) {
+    try { return localStorage.getItem(LIKE_STORAGE_PREFIX + id) === '1'; } catch (e) { return false; }
+  }
+
+  function refreshFavorites(id) {
+    const active = document.activeElement;
+    favoriteSections.forEach((section) => {
+      if (id == null || section.entries.some((entry) => String(entry.item.id) === String(id))) {
+        section.refresh();
+        if (active && typeof active.closest === 'function') {
+          const item = active.closest('.item');
+          if (item && item.hidden) {
+            const fallback = section.empty && !section.empty.hidden ? section.showAll : section.favBtn;
+            fallback.focus({ preventScroll: true });
+          }
+        }
+      }
+    });
+  }
+
+  function setupFavorites() {
+    window.addEventListener(LIKE_STATE_EVENT, (event) => {
+      const id = event.detail && event.detail.id;
+      if (id != null) refreshFavorites(id);
+    });
+  }
+
+  function createFavoritesControl(cat, entries) {
+    const bar = el('div', 'section-filters');
+    bar.setAttribute('role', 'group');
+    bar.setAttribute('aria-label', 'Показ позиций раздела «' + cat.name + '»: все или избранное');
+
+    const allBtn = el('button', 'fav-tab', 'Все');
+    allBtn.type = 'button';
+    allBtn.setAttribute('aria-pressed', 'true');
+    allBtn.setAttribute('aria-label', 'Все позиции раздела «' + cat.name + '»');
+
+    const favBtn = el('button', 'fav-tab fav-tab--favorite');
+    favBtn.type = 'button';
+    favBtn.setAttribute('aria-pressed', 'false');
+    const heart = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    heart.setAttribute('class', 'fav-tab__heart');
+    heart.setAttribute('viewBox', '0 0 24 24');
+    heart.setAttribute('aria-hidden', 'true');
+    const hp = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    hp.setAttribute('d', 'M12 20.3s-7.6-4.6-9.2-9.4C1.7 7.6 3.9 4.5 7.1 4.5c2 0 3.6 1.1 4.9 3 1.3-1.9 2.9-3 4.9-3 3.2 0 5.4 3.1 4.3 6.4-1.6 4.8-9.2 9.4-9.2 9.4z');
+    heart.appendChild(hp);
+    favBtn.appendChild(heart);
+    favBtn.appendChild(el('span', 'fav-tab__label', 'Избранное'));
+    const countNode = el('b', 'fav-tab__count', '0');
+    countNode.setAttribute('aria-hidden', 'true');
+    favBtn.appendChild(countNode);
+    bar.append(allBtn, favBtn);
+
+    const empty = el('div', 'section-favorites-empty');
+    empty.hidden = true;
+    empty.appendChild(el('p', 'section-favorites-empty__title', 'В избранном пока пусто'));
+    empty.appendChild(el('p', 'section-favorites-empty__text', 'Нажмите ♥ у позиции — она появится здесь только на вашем устройстве.'));
+    const showAll = el('button', 'section-favorites-empty__btn', 'Показать все позиции');
+    showAll.type = 'button';
+    empty.appendChild(showAll);
+
+    const state = {
+      entries, bar, empty, allBtn, favBtn, countNode, showAll, mode: 'all',
+      refresh: null
+    };
+
+    const apply = () => {
+      const liked = new Set(entries
+        .filter((entry) => !entry.item.soldOut && isItemLiked(entry.item.id))
+        .map((entry) => String(entry.item.id)));
+      entries.forEach((entry) => { entry.node.hidden = state.mode === 'fav' && !liked.has(String(entry.item.id)); });
+      countNode.textContent = String(liked.size);
+      allBtn.setAttribute('aria-pressed', state.mode === 'all' ? 'true' : 'false');
+      favBtn.setAttribute('aria-pressed', state.mode === 'fav' ? 'true' : 'false');
+      favBtn.setAttribute('aria-label', 'Избранное в разделе «' + cat.name + '»: ' + pluralPositions(liked.size));
+      empty.hidden = !(state.mode === 'fav' && liked.size === 0);
+    };
+    state.refresh = apply;
+
+    allBtn.addEventListener('click', () => { state.mode = 'all'; apply(); });
+    favBtn.addEventListener('click', () => { state.mode = 'fav'; apply(); });
+    showAll.addEventListener('click', () => {
+      state.mode = 'all';
+      apply();
+      allBtn.focus({ preventScroll: true });
+    });
+
+    favoriteSections.push(state);
+    apply();
+    return { bar, empty };
+  }
+
   function renderItem(item) {
     const likeable = !!item.likeable && !item.soldOut;
     const canOrder = !item.soldOut;
@@ -1101,6 +1209,7 @@
     const main = document.getElementById('menu');
     main.replaceChildren();
     cartControls = new Map();
+    favoriteSections = [];
 
     let num = 0;
     categories.forEach((cat) => {
@@ -1128,8 +1237,16 @@
       section.appendChild(meta);
 
       const list = el('ul', 'items');
-      items.forEach((it) => list.appendChild(renderItem(it)));
+      const entries = [];
+      items.forEach((it) => {
+        const node = renderItem(it);
+        list.appendChild(node);
+        entries.push({ item: it, node });
+      });
+      const favorites = createFavoritesControl(cat, entries);
+      section.appendChild(favorites.bar);
       section.appendChild(list);
+      section.appendChild(favorites.empty);
       main.appendChild(section);
     });
   }
@@ -1242,6 +1359,7 @@
   async function boot() {
     showSkeleton(3);
     applyFx();
+    setupFavorites();
     const fxBtn = document.getElementById('fx-toggle');
     if (fxBtn) {
       fxBtn.addEventListener('click', () => {
