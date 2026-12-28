@@ -1,5 +1,5 @@
 {
-  "version": 6,
+  "version": 7,
   "updated": "2026-12-29",
   "theme": {
     "accent": "#C8102E",
@@ -41,184 +41,24 @@
       "name": "Авторские коктейли",
       "note": "Фирменные миксы лаунжа",
       "items": [
-        {
-          "id": "s1",
-          "name": "Черри",
-          "desc": "Тёмный ром, лайм и вишня создают глубокий ягодный вкус с лёгкой освежающей кислинкой",
-          "price": 500,
-          "badges": [
-            "hit"
-          ],
-          "image": null,
-          "available": true,
-          "volume": "",
-          "soldOut": false
-        },
-        {
-          "id": "s2",
-          "name": "Сакура",
-          "desc": "Джин, лайм и сироп сакуры с корейским газированным напитком, нежный цветочный вкус",
-          "price": 500,
-          "badges": [],
-          "image": null,
-          "available": true
-        },
-        {
-          "id": "s4",
-          "name": "Апероль",
-          "desc": "Игристое вино, апероль и апельсин создают лёгкий цитрусовый вкус с приятной горчинкой",
-          "price": 550,
-          "badges": [],
-          "image": null,
-          "available": true
-        },
-        {
-          "id": "s5",
-          "name": "Дамский угодник",
-          "desc": "Сладкий банановый коктейль с водкой, текилой и Red Bull, лёгкий, яркий и очень питкий",
-          "price": 550,
-          "badges": [],
-          "image": null,
-          "available": true
-        },
-        {
-          "id": "s6",
-          "name": "Санта",
-          "desc": "Игристое с малиной и лаймом — лёгкий, как зимний вечер, свежий и нежно-ягодный",
-          "price": 500,
-          "badges": [],
-          "image": null,
-          "available": true
-        },
-        {
-          "id": "s7",
-          "name": "Пина колада",
-          "desc": "Ром, ананас и кокос с нежной пенкой — мягкий, сливочный и приятно тропический",
-          "price": 550,
-          "badges": [],
-          "image": null,
-          "available": true
-        },
-        {
-          "id": "s8",
-          "name": "Персиковый сауэр",
-          "desc": "Егермейстер, персик и лайм под нежной пенкой — мягкий фруктовый коктейль с лёгкой кислинкой",
-          "price": 550,
-          "badges": [],
-          "image": null,
-          "available": true
-        },
-        {
-          "id": "s9",
-          "name": "Солёная карамель",
-          "desc": "Коньяк, амаретто, молоко и солёная карамель — мягкий десертный коктейль с тёплыми ореховыми нотами",
-          "price": 500,
-          "badges": [],
-          "image": null,
-          "available": true
-        },
-        {
-          "id": "s10",
-          "name": "Текила санрайз",
-          "desc": "Текила, апельсиновый сок и гренадин — яркий цитрусовый коктейль с мягкой сладостью",
-          "price": 500,
-          "badges": [],
-          "image": null,
-          "available": true
-        },
-        {
-          "id": "s11",
-          "name": "Белый русский",
-          "desc": "Водка, кофейный ликёр и молоко — мягкий кофейный коктейль с бархатным вкусом",
-          "price": 500,
-          "badges": [],
-          "image": null,
-          "available": true,
-          "soldOut": true,
-          "note": "Русские отъехали, будут позже"
-        },
-        {
-          "id": "s12",
-          "name": "Тёмный русский",
-          "desc": "Водка и кофейный ликёр — крепкий, насыщенный коктейль с глубоким кофейным вкусом",
-          "price": 500,
-          "badges": [
-            "strong"
-          ],
-          "image": null,
-          "available": true,
-          "soldOut": true,
-          "note": "Русские отъехали, будут позже"
-        },
-        {
-          "id": "s13",
-          "name": "Зелёная фея",
-          "desc": "Джин, водка, текила, светлый ром и блю кюрасао с Red Bull — яркий, дерзкий коктейль для долгой ночи",
-          "price": 700,
-          "badges": [
-            "strong"
-          ],
-          "image": null,
-          "available": true
-        },
-        {
-          "id": "s14",
-          "name": "Клубничный дайкири",
-          "desc": "Светлый ром, клубника и лайм — лёгкий, сочный коктейль с ярким ягодным настроением",
-          "price": 500,
-          "badges": [],
-          "image": null,
-          "available": true
-        },
-        {
-          "id": "s15",
-          "name": "Лонг",
-          "desc": "Водка, ром, текила и джин с лаймом и колой — тот самый насыщенный микс с ярким характером",
-          "price": 600,
-          "badges": [
-            "strong"
-          ],
-          "image": null,
-          "available": true
-        },
-        {
-          "id": "s16",
-          "name": "Любимчик",
-          "desc": "Джин, мёд и апельсиновый сок — мягкий цитрусовый коктейль с тёплой медовой сладостью",
-          "price": 450,
-          "badges": [],
-          "image": null,
-          "available": true
-        },
-        {
-          "id": "s17",
-          "name": "Май-тай",
-          "desc": "Светлый и тёмный ром, миндаль, ананас, апельсин и лайм — сочный тропический микс с ярким характером",
-          "price": 500,
-          "badges": [],
-          "image": null,
-          "available": true
-        },
-        {
-          "id": "s18",
-          "name": "Малиновый клевер",
-          "desc": "Джин, малина и лайм под нежной воздушной пенкой — лёгкий ягодный коктейль с мягкой свежестью",
-          "price": 500,
-          "badges": [],
-          "image": null,
-          "available": true
-        },
-        {
-          "id": "s19",
-          "name": "Маргарита",
-          "desc": "Текила, апельсиновый ликёр и сок лайма — свежий цитрусовый коктейль с приятной кислинкой",
-          "price": 550,
-          "badges": [
-            "hit"
-          ],
-          "image": null,
-          "available": true
-        }
+        { "id": "s1", "name": "Черри", "desc": "Тёмный ром, лайм и вишня создают глубокий ягодный вкус с лёгкой освежающей кислинкой", "price": 500, "badges": ["hit"], "image": null, "available": true, "likeable": true, "likes": 1284 },
+        { "id": "s2", "name": "Сакура", "desc": "Джин, лайм и сироп сакуры с корейским газированным напитком, нежный цветочный вкус", "price": 500, "badges": [], "image": null, "available": true },
+        { "id": "s4", "name": "Апероль", "desc": "Игристое вино, апероль и апельсин создают лёгкий цитрусовый вкус с приятной горчинкой", "price": 550, "badges": [], "image": null, "available": true },
+        { "id": "s5", "name": "Дамский угодник", "desc": "Сладкий банановый коктейль с водкой, текилой и Red Bull, лёгкий, яркий и очень питкий", "price": 550, "badges": [], "image": null, "available": true },
+        { "id": "s6", "name": "Санта", "desc": "Игристое с малиной и лаймом — лёгкий, как зимний вечер, свежий и нежно-ягодный", "price": 500, "badges": [], "image": null, "available": true },
+        { "id": "s7", "name": "Пина колада", "desc": "Ром, ананас и кокос с нежной пенкой — мягкий, сливочный и приятно тропический", "price": 550, "badges": [], "image": null, "available": true },
+        { "id": "s8", "name": "Персиковый сауэр", "desc": "Егермейстер, персик и лайм под нежной пенкой — мягкий фруктовый коктейль с лёгкой кислинкой", "price": 550, "badges": [], "image": null, "available": true },
+        { "id": "s9", "name": "Солёная карамель", "desc": "Коньяк, амаретто, молоко и солёная карамель — мягкий десертный коктейль с тёплыми ореховыми нотами", "price": 500, "badges": [], "image": null, "available": true },
+        { "id": "s10", "name": "Текила санрайз", "desc": "Текила, апельсиновый сок и гренадин — яркий цитрусовый коктейль с мягкой сладостью", "price": 500, "badges": [], "image": null, "available": true },
+        { "id": "s11", "name": "Белый русский", "desc": "Водка, кофейный ликёр и молоко — мягкий кофейный коктейль с бархатным вкусом", "price": 500, "badges": [], "image": null, "available": true, "soldOut": true, "note": "Русские отъехали, будут позже" },
+        { "id": "s12", "name": "Тёмный русский", "desc": "Водка и кофейный ликёр — крепкий, насыщенный коктейль с глубоким кофейным вкусом", "price": 500, "badges": ["strong"], "image": null, "available": true, "soldOut": true, "note": "Русские отъехали, будут позже" },
+        { "id": "s13", "name": "Зелёная фея", "desc": "Джин, водка, текила, светлый ром и блю кюрасао с Red Bull — яркий, дерзкий коктейль для долгой ночи", "price": 700, "badges": ["strong"], "image": null, "available": true },
+        { "id": "s14", "name": "Клубничный дайкири", "desc": "Светлый ром, клубника и лайм — лёгкий, сочный коктейль с ярким ягодным настроением", "price": 500, "badges": [], "image": null, "available": true },
+        { "id": "s15", "name": "Лонг", "desc": "Водка, ром, текила и джин с лаймом и колой — тот самый насыщенный микс с ярким характером", "price": 600, "badges": ["strong"], "image": null, "available": true },
+        { "id": "s16", "name": "Любимчик", "desc": "Джин, мёд и апельсиновый сок — мягкий цитрусовый коктейль с тёплой медовой сладостью", "price": 450, "badges": [], "image": null, "available": true },
+        { "id": "s17", "name": "Май-тай", "desc": "Светлый и тёмный ром, миндаль, ананас, апельсин и лайм — сочный тропический микс с ярким характером", "price": 500, "badges": [], "image": null, "available": true },
+        { "id": "s18", "name": "Малиновый клевер", "desc": "Джин, малина и лайм под нежной воздушной пенкой — лёгкий ягодный коктейль с мягкой свежестью", "price": 500, "badges": [], "image": null, "available": true },
+        { "id": "s19", "name": "Маргарита", "desc": "Текила, апельсиновый ликёр и сок лайма — свежий цитрусовый коктейль с приятной кислинкой", "price": 550, "badges": ["hit"], "image": null, "available": true }
       ]
     },
     {
@@ -226,71 +66,13 @@
       "name": "Классика",
       "note": "Проверенные временем",
       "items": [
-        {
-          "id": "c1",
-          "name": "Виски кола",
-          "desc": "Виски с колой и льдом — простой, уверенный вкус с мягкими карамельными нотами",
-          "price": 500,
-          "badges": [],
-          "image": null,
-          "available": true
-        },
-        {
-          "id": "c2",
-          "name": "Голубые Гавайи",
-          "desc": "Светлый ром, блю кюрасао, лайм и спрайт — яркий, освежающий коктейль с лёгкой цитрусовой искрой",
-          "price": 500,
-          "badges": [],
-          "image": null,
-          "available": true
-        },
-        {
-          "id": "c3",
-          "name": "Джин-тоник",
-          "desc": "Джин и тоник со льдом — свежий, чистый вкус с лёгкой цитрусовой горчинкой",
-          "price": 450,
-          "badges": [],
-          "image": null,
-          "available": true
-        },
-        {
-          "id": "c4",
-          "name": "Егерь-булл",
-          "desc": "Егермейстер с Red Bull — пряный, бодрящий коктейль с ярким травянистым характером",
-          "price": 600,
-          "badges": [],
-          "image": null,
-          "available": true
-        },
-        {
-          "id": "c5",
-          "name": "Куба-либре",
-          "desc": "Тёмный ром, кола и лайм — знакомый вкус, который легко пьётся и всегда попадает в настроение",
-          "price": 450,
-          "badges": [],
-          "image": null,
-          "available": true
-        },
-        {
-          "id": "c6",
-          "name": "Негрони",
-          "desc": "Джин, кампари и красный вермут — яркий, уверенный коктейль с приятной горчинкой",
-          "price": 600,
-          "badges": [
-            "hit"
-          ],
-          "image": null,
-          "available": true
-        },
-        {
-          "id": "c7",
-          "name": "Никербокер",
-          "desc": "Светлый ром, малина и лайм — сочный ягодный коктейль с лёгкой освежающей кислинкой",
-          "price": 500,
-          "badges": [],
-          "image": null,
-          "available": true
-        }
+        { "id": "c1", "name": "Виски кола", "desc": "Виски с колой и льдом — простой, уверенный вкус с мягкими карамельными нотами", "price": 500, "badges": [], "image": null, "available": true },
+        { "id": "c2", "name": "Голубые Гавайи", "desc": "Светлый ром, блю кюрасао, лайм и спрайт — яркий, освежающий коктейль с лёгкой цитрусовой искрой", "price": 500, "badges": [], "image": null, "available": true },
+        { "id": "c3", "name": "Джин-тоник", "desc": "Джин и тоник со льдом — свежий, чистый вкус с лёгкой цитрусовой горчинкой", "price": 450, "badges": [], "image": null, "available": true },
+        { "id": "c4", "name": "Егерь-булл", "desc": "Егермейстер с Red Bull — пряный, бодрящий коктейль с ярким травянистым характером", "price": 600, "badges": [], "image": null, "available": true },
+        { "id": "c5", "name": "Куба-либре", "desc": "Тёмный ром, кола и лайм — знакомый вкус, который легко пьётся и всегда попадает в настроение", "price": 450, "badges": [], "image": null, "available": true },
+        { "id": "c6", "name": "Негрони", "desc": "Джин, кампари и красный вермут — яркий, уверенный коктейль с приятной горчинкой", "price": 600, "badges": ["hit"], "image": null, "available": true },
+        { "id": "c7", "name": "Никербокер", "desc": "Светлый ром, малина и лайм — сочный ягодный коктейль с лёгкой освежающей кислинкой", "price": 500, "badges": [], "image": null, "available": true }
       ]
     },
     {
@@ -298,35 +80,9 @@
       "name": "Чай классический",
       "note": "Порция на компанию",
       "items": [
-        {
-          "id": "tc1",
-          "name": "Ассам",
-          "desc": "Насыщенный чёрный чай с глубоким ароматом, мягкой терпкостью",
-          "price": 450,
-          "badges": [],
-          "image": null,
-          "available": true
-        },
-        {
-          "id": "tc3",
-          "name": "Бергамот",
-          "desc": "Ароматный чёрный чай с яркими цитрусовыми нотами бергамота и освежающим лёгким послевкусием",
-          "price": 450,
-          "badges": [],
-          "image": null,
-          "available": true
-        },
-        {
-          "id": "tc4",
-          "name": "Молочный улун",
-          "desc": "Нежный улун с мягким сливочным ароматом, гладким вкусом и лёгкими карамельными нотами",
-          "price": 450,
-          "badges": [
-            "hit"
-          ],
-          "image": null,
-          "available": true
-        }
+        { "id": "tc1", "name": "Ассам", "desc": "Насыщенный чёрный чай с глубоким ароматом, мягкой терпкостью", "price": 450, "badges": [], "image": null, "available": true },
+        { "id": "tc3", "name": "Бергамот", "desc": "Ароматный чёрный чай с яркими цитрусовыми нотами бергамота и освежающим лёгким послевкусием", "price": 450, "badges": [], "image": null, "available": true },
+        { "id": "tc4", "name": "Молочный улун", "desc": "Нежный улун с мягким сливочным ароматом, гладким вкусом и лёгкими карамельными нотами", "price": 450, "badges": ["hit"], "image": null, "available": true }
       ]
     },
     {
@@ -334,89 +90,15 @@
       "name": "Чай авторский",
       "note": "С 2018 года мы разрабатывали собственные рецепты всех авторских чаев",
       "items": [
-        {
-          "id": "ta2",
-          "name": "Черри",
-          "desc": "Насыщенный красный чай с вишней и апельсином, аромат глинтвейна и тёплый ягодный вкус",
-          "price": 550,
-          "badges": [
-            "signature"
-          ],
-          "image": null,
-          "available": true
-        },
-        {
-          "id": "ta3",
-          "name": "Сакура",
-          "desc": "Нежный зелёный чай с лепестками сакуры, клубникой, лимоном и мёдом, лёгкий цветочный аромат",
-          "price": 550,
-          "badges": [],
-          "image": null,
-          "available": true
-        },
-        {
-          "id": "ta4",
-          "name": "Облепиховый",
-          "desc": "Насыщенный чай с облепихой, апельсином и мёдом, яркий ягодный вкус и приятная кислинка",
-          "price": 550,
-          "badges": [],
-          "image": null,
-          "available": true
-        },
-        {
-          "id": "ta5",
-          "name": "Малиновый",
-          "desc": "Ароматный чай с сочной малиной и мятой, яркий ягодный вкус и освежающий аромат",
-          "price": 600,
-          "badges": [],
-          "image": null,
-          "available": true
-        },
-        {
-          "id": "ta6",
-          "name": "Ягодный",
-          "desc": "Насыщенный чай с малиной, чёрной смородиной и клюквой, яркий ягодный вкус и аромат",
-          "price": 550,
-          "badges": [],
-          "image": null,
-          "available": true
-        },
-        {
-          "id": "ta7",
-          "name": "Фруктовый",
-          "desc": "Яркий тропический чай с клубникой, апельсином и маракуйей, сочный аромат и мягкое медовое послевкусие",
-          "price": 550,
-          "badges": [],
-          "image": null,
-          "available": true
-        },
-        {
-          "id": "ta8",
-          "name": "Манго-имбирь",
-          "desc": "Мягкий улун с сочным манго и пряным имбирём, насыщенный аромат и тёплое фруктовое послевкусие",
-          "price": 550,
-          "badges": [],
-          "image": null,
-          "available": true
-        },
-        {
-          "id": "ta9",
-          "name": "Байкал",
-          "desc": "Ароматный чай с байкальскими травами, шишкой, лимоном и мёдом, глубокий таёжный вкус",
-          "price": 550,
-          "badges": [],
-          "image": null,
-          "available": true
-        },
-        {
-          "id": "ta10",
-          "name": "Цитрусовый",
-          "desc": "Ароматный чай с лимоном, апельсином и мёдом, яркий цитрусовый вкус и лёгкая сладость",
-          "price": 550,
-          "badges": [],
-          "image": null,
-          "available": true
-        }
+        { "id": "ta2", "name": "Черри", "desc": "Насыщенный красный чай с вишней и апельсином, аромат глинтвейна и тёплый ягодный вкус", "price": 550, "badges": ["signature"], "image": null, "available": true },
+        { "id": "ta3", "name": "Сакура", "desc": "Нежный зелёный чай с лепестками сакуры, клубникой, лимоном и мёдом, лёгкий цветочный аромат", "price": 550, "badges": [], "image": null, "available": true },
+        { "id": "ta4", "name": "Облепиховый", "desc": "Насыщенный чай с облепихой, апельсином и мёдом, яркий ягодный вкус и приятная кислинка", "price": 550, "badges": [], "image": null, "available": true },
+        { "id": "ta5", "name": "Малиновый", "desc": "Ароматный чай с сочной малиной и мятой, яркий ягодный вкус и освежающий аромат", "price": 600, "badges": [], "image": null, "available": true },
+        { "id": "ta6", "name": "Ягодный", "desc": "Насыщенный чай с малиной, чёрной смородиной и клюквой, яркий ягодный вкус и аромат", "price": 550, "badges": [], "image": null, "available": true },
+        { "id": "ta7", "name": "Фруктовый", "desc": "Яркий тропический чай с клубникой, апельсином и маракуйей, сочный аромат и мягкое медовое послевкусие", "price": 550, "badges": [], "image": null, "available": true },
+        { "id": "ta8", "name": "Манго-имбирь", "desc": "Мягкий улун с сочным манго и пряным имбирём, насыщенный аромат и тёплое фруктовое послевкусие", "price": 550, "badges": [], "image": null, "available": true },
+        { "id": "ta9", "name": "Байкал", "desc": "Ароматный чай с байкальскими травами, шишкой, лимоном и мёдом, глубокий таёжный вкус", "price": 550, "badges": [], "image": null, "available": true },
+        { "id": "ta10", "name": "Цитрусовый", "desc": "Ароматный чай с лимоном, апельсином и мёдом, яркий цитрусовый вкус и лёгкая сладость", "price": 550, "badges": [], "image": null, "available": true }
       ]
     },
     {
@@ -424,66 +106,12 @@
       "name": "Кофе",
       "note": "Свежесваренный кофе",
       "items": [
-        {
-          "id": "cf1",
-          "name": "Американо",
-          "desc": "",
-          "price": 250,
-          "volume": "250 мл",
-          "badges": [],
-          "image": null,
-          "available": true
-        },
-        {
-          "id": "cf2",
-          "name": "Американо с молоком",
-          "desc": "",
-          "price": 300,
-          "volume": "300 мл",
-          "badges": [],
-          "image": null,
-          "available": true
-        },
-        {
-          "id": "cf3",
-          "name": "Капучино",
-          "desc": "",
-          "price": 300,
-          "volume": "300 мл",
-          "badges": [],
-          "image": null,
-          "available": true
-        },
-        {
-          "id": "cf4",
-          "name": "Латте",
-          "desc": "",
-          "price": 300,
-          "volume": "300 мл",
-          "badges": [],
-          "image": null,
-          "available": true
-        },
-        {
-          "id": "cf5",
-          "name": "Айс-латте",
-          "desc": "",
-          "price": 350,
-          "volume": "400 мл",
-          "badges": [],
-          "image": null,
-          "available": true
-        },
-        {
-          "id": "cf6",
-          "name": "Бамбл",
-          "desc": "",
-          "price": 450,
-          "volume": "400 мл",
-          "badges": [],
-          "image": null,
-          "available": true
-        }
+        { "id": "cf1", "name": "Американо", "desc": "", "price": 250, "volume": "250 мл", "badges": [], "image": null, "available": true },
+        { "id": "cf2", "name": "Американо с молоком", "desc": "", "price": 300, "volume": "300 мл", "badges": [], "image": null, "available": true },
+        { "id": "cf3", "name": "Капучино", "desc": "", "price": 300, "volume": "300 мл", "badges": [], "image": null, "available": true },
+        { "id": "cf4", "name": "Латте", "desc": "", "price": 300, "volume": "300 мл", "badges": [], "image": null, "available": true },
+        { "id": "cf5", "name": "Айс-латте", "desc": "", "price": 350, "volume": "400 мл", "badges": [], "image": null, "available": true },
+        { "id": "cf6", "name": "Бамбл", "desc": "", "price": 450, "volume": "400 мл", "badges": [], "image": null, "available": true }
       ]
     },
     {
@@ -491,56 +119,11 @@
       "name": "Пиво",
       "note": "Стекло",
       "items": [
-        {
-          "id": "b1",
-          "name": "Bud",
-          "desc": "Лёгкий лагер с мягким солодовым вкусом",
-          "price": 350,
-          "volume": "бутылка",
-          "badges": [],
-          "image": null,
-          "available": true
-        },
-        {
-          "id": "b2",
-          "name": "Hoegaarden",
-          "desc": "Бельгийское пшеничное пиво с мягким вкусом и лёгкими нотами цитруса",
-          "price": 350,
-          "volume": "бутылка",
-          "badges": [],
-          "image": null,
-          "available": true
-        },
-        {
-          "id": "b3",
-          "name": "Corona Extra",
-          "desc": "Лёгкий мексиканский лагер — то самое пиво, которое выбирают, когда важнее всего семья",
-          "price": 400,
-          "volume": "бутылка",
-          "badges": [],
-          "image": null,
-          "available": true
-        },
-        {
-          "id": "b4",
-          "name": "Harbin",
-          "desc": "Лёгкий китайский лагер с чистым вкусом и мягким солодом",
-          "price": 450,
-          "volume": "бутылка",
-          "badges": [],
-          "image": null,
-          "available": true
-        },
-        {
-          "id": "b5",
-          "name": "Tsingtao",
-          "desc": "Лёгкое безалкогольное пиво с мягким солодовым вкусом — для тех, кто сегодня за рулём",
-          "price": 300,
-          "volume": "б/а",
-          "badges": [],
-          "image": null,
-          "available": true
-        }
+        { "id": "b1", "name": "Bud", "desc": "Лёгкий лагер с мягким солодовым вкусом", "price": 350, "volume": "бутылка", "badges": [], "image": null, "available": true },
+        { "id": "b2", "name": "Hoegaarden", "desc": "Бельгийское пшеничное пиво с мягким вкусом и лёгкими нотами цитруса", "price": 350, "volume": "бутылка", "badges": [], "image": null, "available": true },
+        { "id": "b3", "name": "Corona Extra", "desc": "Лёгкий мексиканский лагер — то самое пиво, которое выбирают, когда важнее всего семья", "price": 400, "volume": "бутылка", "badges": [], "image": null, "available": true },
+        { "id": "b4", "name": "Harbin", "desc": "Лёгкий китайский лагер с чистым вкусом и мягким солодом", "price": 450, "volume": "бутылка", "badges": [], "image": null, "available": true },
+        { "id": "b5", "name": "Tsingtao", "desc": "Лёгкое безалкогольное пиво с мягким солодовым вкусом — для тех, кто сегодня за рулём", "price": 300, "volume": "б/а", "badges": [], "image": null, "available": true }
       ]
     },
     {
@@ -548,97 +131,15 @@
       "name": "Порционно",
       "note": "Крепкий алкоголь и вино",
       "items": [
-        {
-          "id": "p1",
-          "name": "Абсент",
-          "desc": "",
-          "price": 300,
-          "volume": "50 мл",
-          "badges": [],
-          "image": null,
-          "available": true
-        },
-        {
-          "id": "p2",
-          "name": "Водка Beluga",
-          "desc": "",
-          "price": 350,
-          "volume": "50 мл",
-          "badges": [],
-          "image": null,
-          "available": true
-        },
-        {
-          "id": "p3",
-          "name": "Водка Белая Сова",
-          "desc": "",
-          "price": 250,
-          "volume": "50 мл",
-          "badges": [],
-          "image": null,
-          "available": true
-        },
-        {
-          "id": "p4",
-          "name": "Джин Barrister",
-          "desc": "",
-          "price": 350,
-          "volume": "50 мл",
-          "badges": [],
-          "image": null,
-          "available": true
-        },
-        {
-          "id": "p5",
-          "name": "Текила Agavita",
-          "desc": "",
-          "price": 450,
-          "volume": "50 мл",
-          "badges": [],
-          "image": null,
-          "available": true
-        },
-        {
-          "id": "p6",
-          "name": "Ром светлый / тёмный",
-          "desc": "",
-          "price": 350,
-          "volume": "50 мл",
-          "badges": [],
-          "image": null,
-          "available": true
-        },
-        {
-          "id": "p7",
-          "name": "Jägermeister",
-          "desc": "",
-          "price": 400,
-          "volume": "50 мл",
-          "badges": [],
-          "image": null,
-          "available": true
-        },
-        {
-          "id": "p8",
-          "name": "Кофейный ликёр",
-          "desc": "",
-          "price": 200,
-          "volume": "50 мл",
-          "badges": [],
-          "image": null,
-          "available": true,
-          "soldOut": true
-        },
-        {
-          "id": "p9",
-          "name": "Вино белое / красное",
-          "desc": "",
-          "price": 450,
-          "volume": "150 мл",
-          "badges": [],
-          "image": null,
-          "available": true
-        }
+        { "id": "p1", "name": "Абсент", "desc": "", "price": 300, "volume": "50 мл", "badges": [], "image": null, "available": true },
+        { "id": "p2", "name": "Водка Beluga", "desc": "", "price": 350, "volume": "50 мл", "badges": [], "image": null, "available": true },
+        { "id": "p3", "name": "Водка Белая Сова", "desc": "", "price": 250, "volume": "50 мл", "badges": [], "image": null, "available": true },
+        { "id": "p4", "name": "Джин Barrister", "desc": "", "price": 350, "volume": "50 мл", "badges": [], "image": null, "available": true },
+        { "id": "p5", "name": "Текила Agavita", "desc": "", "price": 450, "volume": "50 мл", "badges": [], "image": null, "available": true },
+        { "id": "p6", "name": "Ром светлый / тёмный", "desc": "", "price": 350, "volume": "50 мл", "badges": [], "image": null, "available": true },
+        { "id": "p7", "name": "Jägermeister", "desc": "", "price": 400, "volume": "50 мл", "badges": [], "image": null, "available": true },
+        { "id": "p8", "name": "Кофейный ликёр", "desc": "", "price": 200, "volume": "50 мл", "badges": [], "image": null, "available": true, "soldOut": true },
+        { "id": "p9", "name": "Вино белое / красное", "desc": "", "price": 450, "volume": "150 мл", "badges": [], "image": null, "available": true }
       ]
     },
     {
@@ -646,136 +147,19 @@
       "name": "Напитки",
       "note": "Безалкогольное",
       "items": [
-        {
-          "id": "d1",
-          "name": "Лимонад",
-          "desc": "",
-          "price": 800,
-          "volume": "1.4 л",
-          "badges": [],
-          "image": null,
-          "available": true
-        },
-        {
-          "id": "d2",
-          "name": "Лимонад",
-          "desc": "",
-          "price": 200,
-          "volume": "400 мл",
-          "badges": [],
-          "image": null,
-          "available": true
-        },
-        {
-          "id": "d3",
-          "name": "Red Bull",
-          "desc": "",
-          "price": 250,
-          "volume": "250 мл",
-          "badges": [],
-          "image": null,
-          "available": true
-        },
-        {
-          "id": "d4",
-          "name": "Rich",
-          "desc": "",
-          "price": 400,
-          "volume": "1 л",
-          "badges": [],
-          "image": null,
-          "available": true
-        },
-        {
-          "id": "d5",
-          "name": "Rich",
-          "desc": "",
-          "price": 200,
-          "volume": "330 мл",
-          "badges": [],
-          "image": null,
-          "available": true
-        },
-        {
-          "id": "d6",
-          "name": "Японские газировки",
-          "desc": "",
-          "price": 350,
-          "volume": "330 мл",
-          "badges": [],
-          "image": null,
-          "available": true
-        },
-        {
-          "id": "d7",
-          "name": "Coca-Cola",
-          "desc": "",
-          "price": 300,
-          "volume": "1 л",
-          "badges": [],
-          "image": null,
-          "available": true
-        },
-        {
-          "id": "d8",
-          "name": "Coca-Cola",
-          "desc": "",
-          "price": 150,
-          "volume": "330 мл",
-          "badges": [],
-          "image": null,
-          "available": true
-        },
-        {
-          "id": "d10",
-          "name": "Coca-Cola без сахара",
-          "desc": "",
-          "price": 300,
-          "volume": "500 мл",
-          "badges": [],
-          "image": null,
-          "available": true
-        },
-        {
-          "id": "d11",
-          "name": "Вода газированная",
-          "desc": "",
-          "price": 300,
-          "volume": "1 л",
-          "badges": [],
-          "image": null,
-          "available": true
-        },
-        {
-          "id": "d12",
-          "name": "Вода газированная",
-          "desc": "",
-          "price": 150,
-          "volume": "400 мл",
-          "badges": [],
-          "image": null,
-          "available": true
-        },
-        {
-          "id": "d13",
-          "name": "Sprite",
-          "desc": "",
-          "price": 300,
-          "volume": "1 л",
-          "badges": [],
-          "image": null,
-          "available": true
-        },
-        {
-          "id": "d9",
-          "name": "Milkis",
-          "desc": "",
-          "price": 200,
-          "volume": "",
-          "badges": [],
-          "image": null,
-          "available": true
-        }
+        { "id": "d1", "name": "Лимонад", "desc": "", "price": 800, "volume": "1.4 л", "badges": [], "image": null, "available": true },
+        { "id": "d2", "name": "Лимонад", "desc": "", "price": 200, "volume": "400 мл", "badges": [], "image": null, "available": true },
+        { "id": "d3", "name": "Red Bull", "desc": "", "price": 250, "volume": "250 мл", "badges": [], "image": null, "available": true },
+        { "id": "d4", "name": "Rich", "desc": "", "price": 400, "volume": "1 л", "badges": [], "image": null, "available": true },
+        { "id": "d5", "name": "Rich", "desc": "", "price": 200, "volume": "330 мл", "badges": [], "image": null, "available": true },
+        { "id": "d6", "name": "Японские газировки", "desc": "", "price": 350, "volume": "330 мл", "badges": [], "image": null, "available": true },
+        { "id": "d7", "name": "Coca-Cola", "desc": "", "price": 300, "volume": "1 л", "badges": [], "image": null, "available": true },
+        { "id": "d8", "name": "Coca-Cola", "desc": "", "price": 150, "volume": "330 мл", "badges": [], "image": null, "available": true },
+        { "id": "d10", "name": "Coca-Cola без сахара", "desc": "", "price": 300, "volume": "500 мл", "badges": [], "image": null, "available": true },
+        { "id": "d11", "name": "Вода газированная", "desc": "", "price": 300, "volume": "1 л", "badges": [], "image": null, "available": true },
+        { "id": "d12", "name": "Вода газированная", "desc": "", "price": 150, "volume": "400 мл", "badges": [], "image": null, "available": true },
+        { "id": "d13", "name": "Sprite", "desc": "", "price": 300, "volume": "1 л", "badges": [], "image": null, "available": true },
+        { "id": "d9", "name": "Milkis", "desc": "", "price": 200, "volume": "", "badges": [], "image": null, "available": true }
       ]
     },
     {
@@ -783,56 +167,11 @@
       "name": "Снеки",
       "note": "К кальяну и напиткам",
       "items": [
-        {
-          "id": "n1",
-          "name": "Lay's",
-          "desc": "",
-          "price": 250,
-          "volume": "70 г",
-          "badges": [],
-          "image": null,
-          "available": true
-        },
-        {
-          "id": "n2",
-          "name": "Pringles",
-          "desc": "",
-          "price": 500,
-          "volume": "165 г",
-          "badges": [],
-          "image": null,
-          "available": true
-        },
-        {
-          "id": "n3",
-          "name": "Арахис",
-          "desc": "",
-          "price": 250,
-          "volume": "100 г",
-          "badges": [],
-          "image": null,
-          "available": true
-        },
-        {
-          "id": "n4",
-          "name": "Сухарики",
-          "desc": "Светлые, бородинские, сёмга-сыр, охотничьи колбаски, копчёный сыр, белые грибы со сметаной",
-          "price": 250,
-          "volume": "100 г",
-          "badges": [],
-          "image": null,
-          "available": true
-        },
-        {
-          "id": "n6",
-          "name": "Фисташки",
-          "desc": "",
-          "price": 400,
-          "volume": "100 г",
-          "badges": [],
-          "image": null,
-          "available": true
-        }
+        { "id": "n1", "name": "Lay's", "desc": "", "price": 250, "volume": "70 г", "badges": [], "image": null, "available": true },
+        { "id": "n2", "name": "Pringles", "desc": "", "price": 500, "volume": "165 г", "badges": [], "image": null, "available": true },
+        { "id": "n3", "name": "Арахис", "desc": "", "price": 250, "volume": "100 г", "badges": [], "image": null, "available": true },
+        { "id": "n4", "name": "Сухарики", "desc": "Светлые, бородинские, сёмга-сыр, охотничьи колбаски, копчёный сыр, белые грибы со сметаной", "price": 250, "volume": "100 г", "badges": [], "image": null, "available": true },
+        { "id": "n6", "name": "Фисташки", "desc": "", "price": 400, "volume": "100 г", "badges": [], "image": null, "available": true }
       ]
     }
   ]

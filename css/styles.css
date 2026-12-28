@@ -787,6 +787,59 @@ a { color: inherit; }
   gap: 6px;
 }
 
+/* ---------- LIKE BURST: сердце, искры и счётчик слева от позиции ---------- */
+
+.item--likeable .item__row--like {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.item--likeable .item__row--like .item__body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.like--menu {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 44px;
+  margin-top: -11px;
+  padding: 0 12px 0 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(247, 238, 226, .18);
+  background: rgba(27, 17, 17, .72);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color .2s, background .2s, transform .15s;
+}
+
+.like--menu:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.like--menu:active { transform: scale(.96); }
+
+.like--menu .like__icon { position: relative; flex: 0 0 auto; width: 22px; height: 22px; }
+.like--menu .heart { position: absolute; inset: 0; width: 22px; height: 22px; overflow: visible; will-change: transform; }
+.like--menu .heart path { stroke: rgba(247, 241, 232, .82); stroke-width: 1.9; stroke-linejoin: round; fill: rgba(255, 77, 109, 0); }
+
+.like--menu .like__burst { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; }
+.like--menu .like__burst i { position: absolute; left: -2.5px; top: -2.5px; width: 5px; height: 5px; border-radius: 50%; opacity: 0; will-change: transform, opacity; }
+
+.like--menu .like__num { position: relative; height: 20px; overflow: hidden; font-variant-numeric: tabular-nums; }
+.like--menu .like__col { display: flex; flex-direction: column; will-change: transform; }
+.like--menu .like__col b { display: block; height: 20px; line-height: 20px; font-weight: 600; white-space: nowrap; }
+
+.like--menu.is-liked { border-color: rgba(255, 77, 109, .45); background: rgba(255, 77, 109, .10); }
+.like--menu.is-liked .like__num { color: #FFD9DF; }
+
 .chip {
   display: inline-flex;
   align-items: center;

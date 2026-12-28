@@ -236,15 +236,142 @@
     });
   }
 
+  /* ---------- Like Burst: сердце с искрами и счётчиком ---------- */
+
+  function formatLikes(n) {
+    try { return Number(n).toLocaleString('ru-RU'); } catch (e) { return String(n); }
+  }
+
+  function createLikeButton(item) {
+    const base = Number.isFinite(Number(item.likes)) ? Math.max(0, Math.round(Number(item.likes))) : 0;
+    const key = 'cherry.like.' + item.id;
+    const COLORS = ['#FF4D6D', '#FF9F0A', '#FFD23F', '#34D17A', '#3EC9FF', '#C69BFF', '#FF6AD5', '#FF4D6D'];
+    const NUM_H = 20;
+    const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('fx-off');
+
+    let on = false;
+    try { on = localStorage.getItem(key) === '1'; } catch (e) {}
+
+    const btn = el('button', 'like like--menu');
+    btn.type = 'button';
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    if (on) btn.classList.add('is-liked');
+
+    const icon = el('span', 'like__icon');
+    const burst = el('span', 'like__burst');
+    burst.setAttribute('aria-hidden', 'true');
+    icon.appendChild(burst);
+
+    const heart = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    heart.setAttribute('class', 'heart');
+    heart.setAttribute('viewBox', '0 0 24 24');
+    heart.setAttribute('aria-hidden', 'true');
+    const hp = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    hp.setAttribute('d', 'M12 20.3s-7.6-4.6-9.2-9.4C1.7 7.6 3.9 4.5 7.1 4.5c2 0 3.6 1.1 4.9 3 1.3-1.9 2.9-3 4.9-3 3.2 0 5.4 3.1 4.3 6.4-1.6 4.8-9.2 9.4-9.2 9.4z');
+    heart.appendChild(hp);
+    icon.appendChild(heart);
+    btn.appendChild(icon);
+
+    const num = el('span', 'like__num');
+    const col = el('span', 'like__col');
+    col.appendChild(el('b', null, formatLikes(base)));
+    col.appendChild(el('b', null, formatLikes(base + 1)));
+    num.appendChild(col);
+    btn.appendChild(num);
+
+    const dots = COLORS.map((color) => {
+      const d = document.createElement('i');
+      d.style.background = color;
+      burst.appendChild(d);
+      return d;
+    });
+
+    const H = { x: 1, v: 0, t: 1, k: 520, c: 13 };
+    const F = { x: on ? 1 : 0, v: 0, t: on ? 1 : 0, k: 300, c: 26 };
+    const N = { x: on ? 1 : 0, v: 0, t: on ? 1 : 0, k: 260, c: 20 };
+    let bt = 9;
+    let raf = 0;
+    let last = 0;
+
+    function setLabel() {
+      const n = base + (on ? 1 : 0);
+      btn.setAttribute('aria-label', (on ? 'Убрать лайк' : 'Поставить лайк') + ': ' + item.name + ', ' + formatLikes(n));
+    }
+
+    function step(s, dt) {
+      const a = -s.k * (s.x - s.t) - s.c * s.v;
+      s.v += a * dt;
+      s.x += s.v * dt;
+    }
+
+    function render() {
+      const sq = H.x;
+      heart.style.transform = 'scale(' + (sq * (2 - Math.min(sq, 1.15))).toFixed(4) + ',' + sq.toFixed(4) + ')';
+      const f = Math.max(0, Math.min(1, F.x));
+      hp.style.fill = 'rgba(255,77,109,' + f.toFixed(3) + ')';
+      hp.style.stroke = f > 0.5 ? '#FF4D6D' : 'rgba(247,241,232,.82)';
+      const k = Math.max(0, Math.min(1, bt / 0.55));
+      const e = 1 - Math.pow(1 - k, 3);
+      dots.forEach((d, i) => {
+        const r = 10 + e * (22 + (i % 2) * 6);
+        const a = i / dots.length * Math.PI * 2 + 0.2;
+        d.style.opacity = k >= 1 ? '0' : (1 - k * k).toFixed(3);
+        d.style.transform = 'translate(' + (Math.cos(a) * r).toFixed(2) + 'px,' + (Math.sin(a) * r).toFixed(2) + 'px) scale(' + (1 - 0.7 * k).toFixed(3) + ')';
+      });
+      col.style.transform = 'translateY(' + (-NUM_H * N.x).toFixed(2) + 'px)';
+    }
+
+    function frame(now) {
+      if (!last) last = now;
+      const dt = Math.min((now - last) / 1000, 1 / 30);
+      last = now;
+      for (let i = 0; i < 4; i++) {
+        step(H, dt / 4);
+        step(F, dt / 4);
+        step(N, dt / 4);
+      }
+      bt += dt;
+      render();
+      const moving = Math.abs(H.x - H.t) > 0.001 || Math.abs(H.v) > 0.001 ||
+        Math.abs(F.x - F.t) > 0.001 || Math.abs(F.v) > 0.001 ||
+        Math.abs(N.x - N.t) > 0.001 || Math.abs(N.v) > 0.001 || bt < 0.6;
+      if (moving && !reduceMotion()) raf = requestAnimationFrame(frame);
+      else { raf = 0; last = 0; }
+    }
+
+    btn.addEventListener('click', () => {
+      on = !on;
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.classList.toggle('is-liked', on);
+      try { localStorage.setItem(key, on ? '1' : '0'); } catch (e) {}
+      setLabel();
+
+      if (on) { H.x = 0.6; H.v = 9; F.t = 1; N.t = 1; bt = 0; }
+      else { H.x = 0.85; H.v = 3; F.t = 0; N.t = 0; bt = 9; }
+
+      if (reduceMotion()) {
+        H.x = H.t; H.v = 0;
+        F.x = F.t; F.v = 0;
+        N.x = N.t; N.v = 0;
+        render();
+        return;
+      }
+      render();
+      if (!raf) { last = 0; raf = requestAnimationFrame(frame); }
+    });
+
+    setLabel();
+    render();
+    return btn;
+  }
+
   function renderItem(item) {
-    const li = el('li', 'item' + (item.image ? ' item--photo' : '') + (item.soldOut ? ' item--soldout' : ''));
+    const likeable = !!item.likeable && !item.soldOut;
+    const li = el('li', 'item' + (item.image ? ' item--photo' : '') + (item.soldOut ? ' item--soldout' : '') + (likeable ? ' item--likeable' : ''));
     li.dataset.id = item.id;
 
-    const row = el('div', item.image ? 'item__row' : 'item__body');
-    li.appendChild(row);
-
-    let target = row;
-    if (item.image) {
+    const body = el('div', 'item__body');
+    const makeThumb = () => {
       const img = document.createElement('img');
       img.className = 'item__thumb';
       img.src = item.image;
@@ -253,9 +380,22 @@
       img.decoding = 'async';
       img.width = 72;
       img.height = 72;
-      row.appendChild(img);
-      target = el('div', 'item__body');
-      row.appendChild(target);
+      return img;
+    };
+
+    if (likeable) {
+      const wrap = el('div', 'item__row item__row--like');
+      if (item.image) wrap.appendChild(makeThumb());
+      wrap.appendChild(createLikeButton(item));
+      wrap.appendChild(body);
+      li.appendChild(wrap);
+    } else if (item.image) {
+      const row = el('div', 'item__row');
+      row.appendChild(makeThumb());
+      row.appendChild(body);
+      li.appendChild(row);
+    } else {
+      li.appendChild(body);
     }
 
     const main = el('div', 'item__main');
@@ -264,12 +404,12 @@
     main.appendChild(name);
     main.appendChild(el('span', 'item__leader'));
     main.appendChild(priceNode(item.price));
-    target.appendChild(main);
+    body.appendChild(main);
 
-    if (item.desc) target.appendChild(el('p', 'item__desc', esc(item.desc)));
+    if (item.desc) body.appendChild(el('p', 'item__desc', esc(item.desc)));
 
     if (item.soldOut) {
-      if (item.note) target.appendChild(el('p', 'item__note', item.note));
+      if (item.note) body.appendChild(el('p', 'item__note', item.note));
     } else {
       const chips = [];
       if (item.volume) chips.push({ label: item.volume, cls: 'chip' });
@@ -279,7 +419,7 @@
       if (chips.length) {
         const meta = el('div', 'item__meta');
         chips.forEach((c) => meta.appendChild(el('span', c.cls, c.label)));
-        target.appendChild(meta);
+        body.appendChild(meta);
       }
     }
 
