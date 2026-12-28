@@ -800,6 +800,9 @@ a { color: inherit; }
   min-width: 0;
 }
 
+.item--likeable .item__main { min-width: 0; }
+.item--likeable .item__name { min-width: 0; overflow-wrap: anywhere; }
+
 .like--menu {
   position: relative;
   z-index: 1;
