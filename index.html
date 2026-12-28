@@ -105,6 +105,38 @@
   <a class="footer__admin" href="admin.html" aria-label="Редактировать меню">·</a>
 </footer>
 
+<button class="cart-fab" id="cart-fab" type="button" aria-label="Открыть корзину" hidden>
+  <span class="cart-fab__icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="9.7" cy="20" r="1.2"/><circle cx="17.2" cy="20" r="1.2"/></svg>
+    <b class="cart-fab__badge" id="cart-fab-count">0</b>
+  </span>
+  <span class="cart-fab__label">Корзина</span>
+  <span class="cart-fab__total" id="cart-fab-total"></span>
+</button>
+
+<dialog class="cart-drawer" id="cart-drawer" aria-labelledby="cart-title">
+  <div class="cart-drawer__head">
+    <div>
+      <p class="cart-drawer__eyebrow">Ваш заказ</p>
+      <h2 class="cart-drawer__title" id="cart-title">Корзина<span class="cart-drawer__count" id="cart-title-count"></span></h2>
+    </div>
+    <button class="cart-close" id="cart-close" type="button" aria-label="Закрыть корзину" autofocus>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="cart-drawer__body" id="cart-body"></div>
+  <div class="cart-drawer__foot" id="cart-foot" hidden>
+    <div class="cart-total">
+      <span>Итого</span>
+      <strong id="cart-total">0 ₽</strong>
+    </div>
+    <p class="cart-note">Оплата — в заведении. Корзина сохраняется только в этом браузере на вашем устройстве.</p>
+    <button class="btn btn--primary cart-copy" id="cart-copy" type="button">Скопировать заказ</button>
+    <a class="cart-telegram" id="cart-telegram" href="https://t.me/cherryhookah" target="_blank" rel="noopener">Открыть чат в Telegram</a>
+    <p class="cart-status" id="cart-status" role="status" aria-live="polite"></p>
+  </div>
+</dialog>
+
 <script src="js/app.js" defer></script>
 </body>
 </html>
