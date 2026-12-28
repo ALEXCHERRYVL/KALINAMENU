@@ -395,7 +395,9 @@
           ],
           "image": null,
           "available": true,
-          "likeable": true
+          "likeable": true,
+          "volume": "",
+          "soldOut": false
         },
         {
           "id": "ta3",
@@ -425,17 +427,24 @@
           "badges": [],
           "image": null,
           "available": true,
-          "likeable": true
+          "likeable": true,
+          "volume": "",
+          "soldOut": false
         },
         {
           "id": "ta6",
           "name": "Ягодный",
           "desc": "Насыщенный чай с малиной, чёрной смородиной и клюквой, яркий ягодный вкус и аромат",
           "price": 550,
-          "badges": [],
+          "badges": [
+            "hit",
+            "signature"
+          ],
           "image": null,
           "available": true,
-          "likeable": true
+          "likeable": true,
+          "volume": "",
+          "soldOut": false
         },
         {
           "id": "ta7",
@@ -462,20 +471,30 @@
           "name": "Байкал",
           "desc": "Ароматный чай с байкальскими травами, шишкой, лимоном и мёдом, глубокий таёжный вкус",
           "price": 550,
-          "badges": [],
+          "badges": [
+            "hit",
+            "signature"
+          ],
           "image": null,
           "available": true,
-          "likeable": true
+          "likeable": true,
+          "volume": "",
+          "soldOut": false
         },
         {
           "id": "ta10",
           "name": "Цитрусовый",
           "desc": "Ароматный чай с лимоном, апельсином и мёдом, яркий цитрусовый вкус и лёгкая сладость",
           "price": 550,
-          "badges": [],
+          "badges": [
+            "hit",
+            "signature"
+          ],
           "image": null,
           "available": true,
-          "likeable": true
+          "likeable": true,
+          "volume": "",
+          "soldOut": false
         }
       ]
     },
@@ -728,13 +747,14 @@
         {
           "id": "d1",
           "name": "Лимонад",
-          "desc": "",
+          "desc": "Графин, рассчитан на 4-5 человек",
           "price": 800,
           "volume": "1.4 л",
           "badges": [],
           "image": null,
           "available": true,
-          "likeable": true
+          "likeable": true,
+          "soldOut": false
         },
         {
           "id": "d2",
@@ -761,57 +781,62 @@
         {
           "id": "d4",
           "name": "Rich",
-          "desc": "",
+          "desc": "Ялоко, Апельсин, Ананас, Вишня",
           "price": 400,
           "volume": "1 л",
           "badges": [],
           "image": null,
           "available": true,
-          "likeable": true
+          "likeable": true,
+          "soldOut": false
         },
         {
           "id": "d5",
           "name": "Rich",
-          "desc": "",
+          "desc": "Ялоко, Апельсин, Ананас, Вишня",
           "price": 200,
           "volume": "330 мл",
           "badges": [],
           "image": null,
           "available": true,
-          "likeable": true
+          "likeable": true,
+          "soldOut": false
         },
         {
           "id": "d6",
           "name": "Японские газировки",
-          "desc": "",
+          "desc": "Напитки в ассортименте Mountain Dew, Dr.Pepper",
           "price": 350,
           "volume": "330 мл",
           "badges": [],
           "image": null,
           "available": true,
-          "likeable": true
+          "likeable": true,
+          "soldOut": false
         },
         {
           "id": "d7",
           "name": "Coca-Cola",
-          "desc": "",
+          "desc": "Китай",
           "price": 300,
           "volume": "1 л",
           "badges": [],
           "image": null,
           "available": true,
-          "likeable": true
+          "likeable": true,
+          "soldOut": false
         },
         {
           "id": "d8",
           "name": "Coca-Cola",
-          "desc": "",
+          "desc": "Стакан",
           "price": 150,
           "volume": "330 мл",
           "badges": [],
           "image": null,
           "available": true,
-          "likeable": true
+          "likeable": true,
+          "soldOut": false
         },
         {
           "id": "d10",
@@ -822,7 +847,8 @@
           "badges": [],
           "image": null,
           "available": true,
-          "likeable": true
+          "likeable": true,
+          "soldOut": false
         },
         {
           "id": "d11",
