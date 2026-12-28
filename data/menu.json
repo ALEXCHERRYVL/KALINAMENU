@@ -48,11 +48,15 @@
           "desc": "Тёмный ром, лайм и вишня создают глубокий ягодный вкус с лёгкой освежающей кислинкой",
           "price": 500,
           "badges": [
-            "hit"
+            "hit",
+            "signature",
+            "soft"
           ],
           "image": null,
           "available": true,
-          "likeable": true
+          "likeable": true,
+          "volume": "",
+          "soldOut": false
         },
         {
           "id": "s2",
@@ -62,7 +66,9 @@
           "badges": [],
           "image": null,
           "available": true,
-          "likeable": true
+          "likeable": true,
+          "volume": "",
+          "soldOut": false
         },
         {
           "id": "s4",
@@ -79,10 +85,15 @@
           "name": "Дамский угодник",
           "desc": "Сладкий банановый коктейль с водкой, текилой и Red Bull, лёгкий, яркий и очень питкий",
           "price": 550,
-          "badges": [],
+          "badges": [
+            "hit",
+            "signature"
+          ],
           "image": null,
           "available": true,
-          "likeable": true
+          "likeable": true,
+          "volume": "",
+          "soldOut": false
         },
         {
           "id": "s6",
@@ -119,10 +130,16 @@
           "name": "Солёная карамель",
           "desc": "Коньяк, амаретто, молоко и солёная карамель — мягкий десертный коктейль с тёплыми ореховыми нотами",
           "price": 500,
-          "badges": [],
+          "badges": [
+            "hit",
+            "signature",
+            "soft"
+          ],
           "image": null,
           "available": true,
-          "likeable": true
+          "likeable": true,
+          "volume": "",
+          "soldOut": false
         },
         {
           "id": "s10",
@@ -132,7 +149,9 @@
           "badges": [],
           "image": null,
           "available": true,
-          "likeable": true
+          "likeable": true,
+          "volume": "",
+          "soldOut": false
         },
         {
           "id": "s11",
@@ -164,11 +183,14 @@
           "desc": "Джин, водка, текила, светлый ром и блю кюрасао с Red Bull — яркий, дерзкий коктейль для долгой ночи",
           "price": 700,
           "badges": [
+            "hit",
             "strong"
           ],
           "image": null,
           "available": true,
-          "likeable": true
+          "likeable": true,
+          "volume": "",
+          "soldOut": false
         },
         {
           "id": "s14",
@@ -217,10 +239,14 @@
           "name": "Малиновый клевер",
           "desc": "Джин, малина и лайм под нежной воздушной пенкой — лёгкий ягодный коктейль с мягкой свежестью",
           "price": 500,
-          "badges": [],
+          "badges": [
+            "hit"
+          ],
           "image": null,
           "available": true,
-          "likeable": true
+          "likeable": true,
+          "volume": "",
+          "soldOut": false
         },
         {
           "id": "s19",
