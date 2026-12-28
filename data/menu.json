@@ -409,10 +409,15 @@
           "name": "Ягодный",
           "desc": "Насыщенный чай с малиной, чёрной смородиной и клюквой, яркий ягодный вкус и аромат",
           "price": 550,
-          "badges": [],
+          "badges": [
+            "hit",
+            "signature"
+          ],
           "image": null,
           "available": true,
-          "likeable": true
+          "likeable": true,
+          "volume": "",
+          "soldOut": false
         },
         {
           "id": "ta7",
@@ -439,20 +444,30 @@
           "name": "Байкал",
           "desc": "Ароматный чай с байкальскими травами, шишкой, лимоном и мёдом, глубокий таёжный вкус",
           "price": 550,
-          "badges": [],
+          "badges": [
+            "hit",
+            "signature"
+          ],
           "image": null,
           "available": true,
-          "likeable": true
+          "likeable": true,
+          "volume": "",
+          "soldOut": false
         },
         {
           "id": "ta10",
           "name": "Цитрусовый",
           "desc": "Ароматный чай с лимоном, апельсином и мёдом, яркий цитрусовый вкус и лёгкая сладость",
           "price": 550,
-          "badges": [],
+          "badges": [
+            "hit",
+            "signature"
+          ],
           "image": null,
           "available": true,
-          "likeable": true
+          "likeable": true,
+          "volume": "",
+          "soldOut": false
         }
       ]
     },
