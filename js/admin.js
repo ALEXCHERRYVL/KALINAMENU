@@ -519,6 +519,21 @@
       if (state.settings.token) {
         await uploadImages();
 
+        // Если токен добавили уже после открытия редактора, sha файла ещё не загружен —
+        // получаем его перед сохранением, иначе GitHub отклонит обновление (422).
+        if (!state.sha) {
+          try {
+            const head = await fetch(api('/contents/' + DEFAULTS.path + '?ref=' + encodeURIComponent(state.settings.branch)), {
+              headers: ghHeaders(),
+              cache: 'no-store'
+            });
+            if (head.ok) {
+              const meta = await head.json();
+              state.sha = meta.sha;
+            }
+          } catch (e) {}
+        }
+
         const content = JSON.stringify(stripPrivate(state.data), null, 2) + '\n';
         const res = await fetch(api('/contents/' + DEFAULTS.path), {
           method: 'PUT',
@@ -547,8 +562,8 @@
         toast('Опубликовано');
       } else {
         state.baseline = clone(state.data);
-        banner('Сохранено на этом устройстве. Чтобы изменения увидели гости, добавьте GitHub-токен в настройках.', '');
-        toast('Сохранено локально');
+        banner('Сохранено только на этом устройстве — гости изменений не увидят. Добавьте GitHub-токен в ⚙ настройках и нажмите «Сохранить» ещё раз.', '');
+        toast('Только на этом устройстве — не опубликовано');
       }
 
       refreshSavebar();
