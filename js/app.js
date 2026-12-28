@@ -12,8 +12,14 @@
     new: { label: 'Новинка', cls: 'chip--hit' }
   };
 
-  /* Decorative ambient layer per category: built with CSS only, very few nodes.
-     Petals of the cherry blossom drift through every section. */
+  /* Seasonal ambient layer: the same lightweight particle system renders
+     either the New Year snow or the cherry petals (season is set in admin). */
+  let currentSeason = 'newyear';
+
+  function normalizeSeason(value) {
+    return value === 'petals' ? 'petals' : 'newyear';
+  }
+
   const AMBIENCE = {
     hero:            { type: 'petals', count: 9 },
     signature:       { type: 'petals', count: 12 },
@@ -55,15 +61,17 @@
     if (!cfg) return;
     const inten = fxIntensity();
     if (inten <= 0) return;
-    const box = el('div', 'amb amb--' + cfg.type);
+    const snowy = currentSeason !== 'petals';
+    const box = el('div', 'amb amb--' + (snowy ? 'snow' : 'petals'));
     box.setAttribute('aria-hidden', 'true');
     // short sections keep the same visual density as tall ones: scale by height,
     // and let the admin slider thin out the particles as well
     const h = section.getBoundingClientRect().height || 700;
     const scale = Math.min(1.5, Math.max(0.75, h / 900));
-    const count = Math.max(3, Math.round(cfg.count * scale * (0.35 + 0.65 * inten)));
+    const count = Math.max(3, Math.round(cfg.count * scale * (0.35 + 0.65 * inten) * (snowy ? 1.35 : 1)));
     for (let i = 0; i < count; i++) {
       const p = el('i', 'amb__p');
+      if (snowy && i % 10 === 0) p.classList.add('amb__p--spark');
       p.style.setProperty('--x', (4 + Math.random() * 92).toFixed(2) + '%');
       p.style.setProperty('--d', ((i + Math.random() * 0.8) / count).toFixed(3));
       p.style.setProperty('--t', (0.7 + Math.random() * 0.6).toFixed(3));
@@ -1267,44 +1275,16 @@
     items.forEach((item, idx) => {
       item.style.transitionDelay = Math.min(idx % 7, 6) * 35 + 'ms';
     });
-
-    let io = null;
-    const reveal = () => {
-      if (io) io.disconnect();
-      items.forEach((item) => item.classList.remove('is-in'));
-      io = new IntersectionObserver((entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add('is-in');
-            io.unobserve(e.target);
-          }
-        });
-      }, { rootMargin: '0px 0px -6% 0px', threshold: 0.08 });
-      items.forEach((item) => io.observe(item));
-    };
-    reveal();
-
-    /* Достигли низа — «взводим» эффект. Как только гость начинает
-       подниматься вверх, все позиции снова получают стартовое состояние
-       и проявляются по мере появления в кадре. */
-    let lastY = window.scrollY;
-    let armed = window.innerHeight + lastY >= document.documentElement.scrollHeight - 4;
-    let raf = 0;
-    window.addEventListener('scroll', () => {
-      if (raf) return;
-      raf = requestAnimationFrame(() => {
-        raf = 0;
-        const y = window.scrollY;
-        const atBottom = window.innerHeight + y >= document.documentElement.scrollHeight - 4;
-        if (atBottom) {
-          armed = true;
-        } else if (armed && y < lastY - 2) {
-          armed = false;
-          reveal();
-        }
-        lastY = y;
+    /* Позиция снова получает стартовое состояние, как только полностью
+       уходит за пределы экрана. Поэтому эффект повторяется при каждом
+       входе в кадр — и при прокрутке вниз, и при возврате вверх. */
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add('is-in');
+        else entry.target.classList.remove('is-in');
       });
-    }, { passive: true });
+    }, { rootMargin: '0px', threshold: 0.01 });
+    items.forEach((item) => io.observe(item));
   }
 
   function setupTopButton() {
@@ -1445,6 +1425,8 @@
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const data = await res.json();
 
+      currentSeason = normalizeSeason(data.effects && data.effects.season);
+      document.documentElement.dataset.season = currentSeason;
       renderVenue(data.venue || {}, data.otherVenue || null);
       const hero = document.querySelector('.hero');
       if (hero) renderAmbience(hero, 'hero');

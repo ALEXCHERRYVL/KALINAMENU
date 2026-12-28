@@ -1,10 +1,13 @@
 {
-  "version": 10,
+  "version": 11,
   "updated": "2026-12-29",
   "theme": {
     "accent": "#C8102E",
     "accentSoft": "#E23B52",
     "bg": "#0B0A0A"
+  },
+  "effects": {
+    "season": "newyear"
   },
   "venue": {
     "name": "Cherry Hookah Lounge",
@@ -48,15 +51,11 @@
           "desc": "Тёмный ром, лайм и вишня создают глубокий ягодный вкус с лёгкой освежающей кислинкой",
           "price": 500,
           "badges": [
-            "hit",
-            "signature",
-            "soft"
+            "hit"
           ],
           "image": null,
           "available": true,
-          "likeable": true,
-          "volume": "",
-          "soldOut": false
+          "likeable": true
         },
         {
           "id": "s2",
@@ -66,9 +65,7 @@
           "badges": [],
           "image": null,
           "available": true,
-          "likeable": true,
-          "volume": "",
-          "soldOut": false
+          "likeable": true
         },
         {
           "id": "s4",
@@ -85,15 +82,10 @@
           "name": "Дамский угодник",
           "desc": "Сладкий банановый коктейль с водкой, текилой и Red Bull, лёгкий, яркий и очень питкий",
           "price": 550,
-          "badges": [
-            "hit",
-            "signature"
-          ],
+          "badges": [],
           "image": null,
           "available": true,
-          "likeable": true,
-          "volume": "",
-          "soldOut": false
+          "likeable": true
         },
         {
           "id": "s6",
@@ -130,16 +122,10 @@
           "name": "Солёная карамель",
           "desc": "Коньяк, амаретто, молоко и солёная карамель — мягкий десертный коктейль с тёплыми ореховыми нотами",
           "price": 500,
-          "badges": [
-            "hit",
-            "signature",
-            "soft"
-          ],
+          "badges": [],
           "image": null,
           "available": true,
-          "likeable": true,
-          "volume": "",
-          "soldOut": false
+          "likeable": true
         },
         {
           "id": "s10",
@@ -149,9 +135,7 @@
           "badges": [],
           "image": null,
           "available": true,
-          "likeable": true,
-          "volume": "",
-          "soldOut": false
+          "likeable": true
         },
         {
           "id": "s11",
@@ -183,14 +167,11 @@
           "desc": "Джин, водка, текила, светлый ром и блю кюрасао с Red Bull — яркий, дерзкий коктейль для долгой ночи",
           "price": 700,
           "badges": [
-            "hit",
             "strong"
           ],
           "image": null,
           "available": true,
-          "likeable": true,
-          "volume": "",
-          "soldOut": false
+          "likeable": true
         },
         {
           "id": "s14",
@@ -239,14 +220,10 @@
           "name": "Малиновый клевер",
           "desc": "Джин, малина и лайм под нежной воздушной пенкой — лёгкий ягодный коктейль с мягкой свежестью",
           "price": 500,
-          "badges": [
-            "hit"
-          ],
+          "badges": [],
           "image": null,
           "available": true,
-          "likeable": true,
-          "volume": "",
-          "soldOut": false
+          "likeable": true
         },
         {
           "id": "s19",
@@ -395,9 +372,7 @@
           ],
           "image": null,
           "available": true,
-          "likeable": true,
-          "volume": "",
-          "soldOut": false
+          "likeable": true
         },
         {
           "id": "ta3",
@@ -427,24 +402,17 @@
           "badges": [],
           "image": null,
           "available": true,
-          "likeable": true,
-          "volume": "",
-          "soldOut": false
+          "likeable": true
         },
         {
           "id": "ta6",
           "name": "Ягодный",
           "desc": "Насыщенный чай с малиной, чёрной смородиной и клюквой, яркий ягодный вкус и аромат",
           "price": 550,
-          "badges": [
-            "hit",
-            "signature"
-          ],
+          "badges": [],
           "image": null,
           "available": true,
-          "likeable": true,
-          "volume": "",
-          "soldOut": false
+          "likeable": true
         },
         {
           "id": "ta7",
@@ -471,30 +439,20 @@
           "name": "Байкал",
           "desc": "Ароматный чай с байкальскими травами, шишкой, лимоном и мёдом, глубокий таёжный вкус",
           "price": 550,
-          "badges": [
-            "hit",
-            "signature"
-          ],
+          "badges": [],
           "image": null,
           "available": true,
-          "likeable": true,
-          "volume": "",
-          "soldOut": false
+          "likeable": true
         },
         {
           "id": "ta10",
           "name": "Цитрусовый",
           "desc": "Ароматный чай с лимоном, апельсином и мёдом, яркий цитрусовый вкус и лёгкая сладость",
           "price": 550,
-          "badges": [
-            "hit",
-            "signature"
-          ],
+          "badges": [],
           "image": null,
           "available": true,
-          "likeable": true,
-          "volume": "",
-          "soldOut": false
+          "likeable": true
         }
       ]
     },
@@ -747,14 +705,13 @@
         {
           "id": "d1",
           "name": "Лимонад",
-          "desc": "Графин, рассчитан на 4-5 человек",
+          "desc": "",
           "price": 800,
           "volume": "1.4 л",
           "badges": [],
           "image": null,
           "available": true,
-          "likeable": true,
-          "soldOut": false
+          "likeable": true
         },
         {
           "id": "d2",
@@ -781,62 +738,57 @@
         {
           "id": "d4",
           "name": "Rich",
-          "desc": "Ялоко, Апельсин, Ананас, Вишня",
+          "desc": "",
           "price": 400,
           "volume": "1 л",
           "badges": [],
           "image": null,
           "available": true,
-          "likeable": true,
-          "soldOut": false
+          "likeable": true
         },
         {
           "id": "d5",
           "name": "Rich",
-          "desc": "Ялоко, Апельсин, Ананас, Вишня",
+          "desc": "",
           "price": 200,
           "volume": "330 мл",
           "badges": [],
           "image": null,
           "available": true,
-          "likeable": true,
-          "soldOut": false
+          "likeable": true
         },
         {
           "id": "d6",
           "name": "Японские газировки",
-          "desc": "Напитки в ассортименте Mountain Dew, Dr.Pepper",
+          "desc": "",
           "price": 350,
           "volume": "330 мл",
           "badges": [],
           "image": null,
           "available": true,
-          "likeable": true,
-          "soldOut": false
+          "likeable": true
         },
         {
           "id": "d7",
           "name": "Coca-Cola",
-          "desc": "Китай",
+          "desc": "",
           "price": 300,
           "volume": "1 л",
           "badges": [],
           "image": null,
           "available": true,
-          "likeable": true,
-          "soldOut": false
+          "likeable": true
         },
         {
           "id": "d8",
           "name": "Coca-Cola",
-          "desc": "Стакан",
+          "desc": "",
           "price": 150,
           "volume": "330 мл",
           "badges": [],
           "image": null,
           "available": true,
-          "likeable": true,
-          "soldOut": false
+          "likeable": true
         },
         {
           "id": "d10",
@@ -847,8 +799,7 @@
           "badges": [],
           "image": null,
           "available": true,
-          "likeable": true,
-          "soldOut": false
+          "likeable": true
         },
         {
           "id": "d11",

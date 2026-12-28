@@ -31,6 +31,8 @@
   };
 
   const BADGE_KEYS = ['hit', 'signature', 'strong', 'soft', 'new'];
+  const SEASONS = ['newyear', 'petals'];
+  const DEFAULT_SEASON = 'newyear';
 
   /* ---------------------------- helpers ---------------------------- */
 
@@ -174,6 +176,7 @@
     }
     state.baseline = clone(state.data);
     state.activeCat = firstCatId();
+    syncSeasonControl();
   }
 
   function firstCatId() {
@@ -188,6 +191,33 @@
   function findItem(catId, itemId) {
     const cat = findCat(catId);
     return cat ? (cat.items || []).find((i) => i.id === itemId) : null;
+  }
+
+  /* ---------------------------- season ---------------------------- */
+
+  function normalizeSeason(value) {
+    return SEASONS.includes(value) ? value : DEFAULT_SEASON;
+  }
+
+  function getSeason() {
+    const effects = state.data && state.data.effects;
+    return normalizeSeason(effects && typeof effects === 'object' ? effects.season : undefined);
+  }
+
+  function syncSeasonControl() {
+    const sel = $('set-season');
+    if (!sel) return;
+    sel.value = getSeason();
+  }
+
+  function setSeason(value) {
+    if (!state.data) return;
+    const season = normalizeSeason(value);
+    const effects = state.data.effects;
+    if (!effects || typeof effects !== 'object' || Array.isArray(effects)) {
+      state.data.effects = {};
+    }
+    state.data.effects.season = season;
   }
 
   /* ---------------------------- dirty ---------------------------- */
@@ -566,11 +596,13 @@
         toast('Только на этом устройстве — не опубликовано');
       }
 
+      syncSeasonControl();
       refreshSavebar();
     } catch (err) {
       banner(err.message || String(err), 'error');
       toast('Не удалось сохранить', true);
     } finally {
+      syncSeasonControl();
       btn.textContent = 'Сохранить';
       refreshSavebar();
     }
@@ -588,6 +620,7 @@
     if (!isDirty()) return;
     if (!window.confirm('Отменить все изменения и вернуть сохранённую версию?')) return;
     state.data = clone(state.baseline);
+    syncSeasonControl();
     state.activeCat = findCat(state.activeCat) ? state.activeCat : firstCatId();
     renderCats();
     renderRows();
@@ -667,6 +700,7 @@
     }
     renderCats();
     renderRows();
+    syncSeasonControl();
     refreshSavebar();
   }
 
@@ -699,6 +733,12 @@
 
     $('btn-save').addEventListener('click', saveAll);
     $('btn-revert').addEventListener('click', revert);
+
+    $('set-season').addEventListener('change', (e) => {
+      setSeason(e.target.value);
+      syncSeasonControl();
+      refreshSavebar();
+    });
 
     $('btn-settings').addEventListener('click', openSettings);
     $('btn-settings-cancel').addEventListener('click', closeSettings);

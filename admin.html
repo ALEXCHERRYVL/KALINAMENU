@@ -55,6 +55,20 @@
 
   <div class="banner" id="banner" hidden></div>
 
+  <section class="seasonbar" id="seasonbar" aria-labelledby="seasonbar-title">
+    <div class="seasonbar__row">
+      <h2 class="seasonbar__title" id="seasonbar-title">Оформление сайта</h2>
+      <div class="seasonbar__control">
+        <label class="seasonbar__label" for="set-season">Сезон главной страницы</label>
+        <select class="input seasonbar__select" id="set-season" aria-describedby="set-season-hint">
+          <option value="newyear" selected>Новогоднее оформление</option>
+          <option value="petals">Лепестки вишни</option>
+        </select>
+      </div>
+    </div>
+    <p class="seasonbar__hint" id="set-season-hint">Сезон главной страницы для всех гостей. Применяется после нажатия основной кнопки «Сохранить» (не «Сохранить настройки» в ⚙).</p>
+  </section>
+
   <nav class="cats" id="cats" aria-label="Категории"></nav>
 
   <main class="editor" id="editor"></main>
@@ -92,7 +106,7 @@
     <label class="field">
       <span class="field__label">Эффекты меню: насыщенность</span>
       <input class="range" type="range" id="set-fx" min="0" max="100" step="5" value="100">
-      <span class="field__hint"><b id="set-fx-val">100%</b> — прозрачность и плотность дыма и лепестков вишни. Личная настройка: действует только на этом устройстве.</span>
+      <span class="field__hint"><b id="set-fx-val">100%</b> — прозрачность и плотность дыма и сезонных частиц (снега или лепестков вишни). Личная настройка: действует только на этом устройстве.</span>
       <a class="linkish linkish--inline" href="index.html" target="_blank" rel="noopener">Открыть меню и посмотреть ↗</a>
     </label>
 
