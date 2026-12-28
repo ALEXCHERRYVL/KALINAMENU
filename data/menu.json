@@ -1,5 +1,5 @@
 {
-  "version": 9,
+  "version": 10,
   "updated": "2026-12-29",
   "theme": {
     "accent": "#C8102E",
@@ -23,7 +23,8 @@
   "otherVenue": {
     "name": "Cherry на Первой Речке",
     "address": "ул. Комсомольская, 29",
-    "mapLabel": "Первая Речка",
+    "mapLabel": "1-я Речка",
+    "shortAddress": "1-я Речка · Комсомольская 29",
     "phone": "+79241288367",
     "phoneLabel": "+7 924 128-83-67",
     "map2gis": "https://go.2gis.com/l8kLQ",

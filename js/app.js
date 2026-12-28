@@ -142,18 +142,23 @@
   /* ---------- render ---------- */
 
   function renderVenue(venue, other) {
-    const book = document.getElementById('btn-book');
-    if (book && venue.telegram) book.href = 'https://t.me/' + venue.telegram;
-
     const meta = document.getElementById('hero-meta');
-    const phone = document.getElementById('hero-phone');
-    if (meta && phone) {
+    if (meta) {
       meta.replaceChildren();
-      meta.appendChild(el('span', null, venue.shortAddress || venue.address));
-      meta.appendChild(el('span', 'dot', '·'));
-      phone.href = telHref(venue.phone);
-      phone.textContent = venue.phoneLabel;
-      meta.appendChild(phone);
+      [venue, other].filter(Boolean).forEach((point) => {
+        const place = point.shortAddress || point.mapLabel || point.address || '';
+        if (!place && !point.phone) return;
+        const row = el('div', 'hero__meta-row');
+        if (place) row.appendChild(el('span', 'hero__meta-address', place));
+        if (place && point.phone) row.appendChild(el('span', 'dot', '·'));
+        if (point.phone) {
+          const phone = el('a', null, point.phoneLabel || point.phone);
+          phone.href = telHref(point.phone);
+          row.appendChild(phone);
+        }
+        meta.appendChild(row);
+      });
+      meta.hidden = !meta.children.length;
     }
 
     const mapsBox = document.getElementById('hero-maps');
@@ -174,11 +179,6 @@
           mapsBox.appendChild(row);
         });
       }
-    }
-
-    const venueLine = document.getElementById('venue-line');
-    if (venueLine && venue.tagline) {
-      venueLine.textContent = venue.tagline + ' · Владивосток';
     }
 
     const box = document.getElementById('footer-venue');
