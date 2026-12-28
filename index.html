@@ -1,103 +1,110 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Cherry Hookah Lounge — меню</title>
-  <meta name="description" content="Онлайн-меню Cherry Hookah Lounge: чай, коктейли, напитки, снеки, контакты и бронирование." />
-  <meta name="theme-color" content="#050505" />
-  <link rel="stylesheet" href="style.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0D0808">
+<title>Меню · Cherry Hookah Lounge</title>
+<meta name="description" content="Меню Cherry Hookah Lounge — Kalina by Cherry. Владивосток, Аллилуева 12.">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/png" href="assets/brand/mark-256.png">
+<link rel="apple-touch-icon" href="assets/brand/mark-256.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Меню · Cherry Hookah Lounge">
+<meta property="og:description" content="Авторские коктейли, чай, кальянный лаунж. Владивосток, Аллилуева 12.">
+<meta property="og:image" content="assets/venue/lounge-1080.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="preload" as="image" href="assets/brand/mark-256.png">
+<link rel="preload" as="image" href="assets/venue/lounge-1080.webp" imagesrcset="assets/venue/lounge-720.webp 720w, assets/venue/lounge-1080.webp 1080w" imagesizes="100vw">
+<link rel="stylesheet" href="css/styles.css">
+<script>
+/* Применяем сохранённые на устройстве настройки эффектов ещё до отрисовки, чтобы не было мигания */
+(function () {
+  try {
+    var root = document.documentElement;
+    if (localStorage.getItem('cherry.fx.enabled') === '0') root.classList.add('fx-off');
+    var v = parseFloat(localStorage.getItem('cherry.fx.intensity'));
+    if (isFinite(v)) root.style.setProperty('--fx', String(Math.max(0, Math.min(1, v))));
+  } catch (e) {}
+})();
+</script>
 </head>
 <body>
-  <header class="hero" id="top">
-    <div class="hero-bg"></div>
-    <nav class="topbar" aria-label="Навигация">
-      <a class="logo-mini" href="#top" aria-label="Cherry Hookah Lounge">
-        <img src="assets/brand/logo.jpg" alt="Cherry Hookah Lounge" />
+
+<a class="skip" href="#menu">К меню</a>
+
+<div class="smoke" aria-hidden="true">
+  <span class="smoke__puff"></span>
+  <span class="smoke__puff"></span>
+  <span class="smoke__puff"></span>
+  <span class="smoke__puff"></span>
+</div>
+
+<header class="hero" id="top">
+  <img class="hero__photo" src="assets/venue/lounge-1080.webp" srcset="assets/venue/lounge-720.webp 720w, assets/venue/lounge-1080.webp 1080w" sizes="100vw" width="1080" height="1372" alt="" aria-hidden="true" fetchpriority="high" decoding="async">
+  <div class="hero__glow" aria-hidden="true"></div>
+
+  <button class="fx-toggle" id="fx-toggle" type="button" role="switch" aria-checked="true">
+    <span class="fx-toggle__track" aria-hidden="true"><span class="fx-toggle__thumb"></span></span>
+    <span class="fx-toggle__label">Эффекты</span>
+  </button>
+
+  <div class="hero__inner">
+    <img class="hero__logo" src="assets/brand/mark-256.png" width="96" height="96" alt="Cherry Hookah Lounge">
+    <h1 class="hero__title">Cherry</h1>
+    <p class="hero__subtitle">Hookah Lounge</p>
+    <p class="hero__venue" id="venue-line">Kalina by Cherry · Владивосток</p>
+    <div class="hero__actions">
+      <a class="btn btn--primary" id="btn-book" href="https://t.me/cherryhookah" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.3 18.6 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6.1 13.1l-5-1.6C0 11.2 0 10.6 1.2 10.1L20.5 2.7c.9-.3 1.6.2 1.4 1.6Z"/></svg>
+        Забронировать столик
       </a>
-      <div class="toplinks">
-        <a href="#menu">Меню</a>
-        <a href="https://t.me/cherryhookah" target="_blank" rel="noopener">Бронь</a>
-        <a href="#contacts">Контакты</a>
-      </div>
-    </nav>
-
-    <div class="hero-content">
-      <img class="hero-logo" src="assets/brand/logo.jpg" alt="Cherry Hookah Lounge" />
-      <p class="eyebrow">Kalina by Cherry</p>
-      <h1>Онлайн меню</h1>
-      <p class="lead">Лаунж • кальян • бар. Откройте меню, забронируйте столик или постройте маршрут в один клик.</p>
-      <div class="actions">
-        <a class="btn primary" href="#menu">Смотреть меню</a>
-        <a class="btn outline" href="https://t.me/cherryhookah" target="_blank" rel="noopener">Забронировать</a>
-      </div>
     </div>
-  </header>
-
-  <main>
-    <section class="quick-nav" aria-label="Быстрые разделы">
-      <a href="#page-11">Порционно</a>
-      <a href="#page-1">Чай</a>
-      <a href="#page-4">Коктейли</a>
-      <a href="#page-9">Снеки</a>
-      <a href="#page-8">Пиво</a>
-      <a href="#contacts">Контакты</a>
-    </section>
-
-    <section class="section menu" id="menu">
-      <div class="section-title">
-        <span>digital menu</span>
-        <h2>Меню</h2>
-        <p>Нажмите на страницу меню, чтобы открыть её крупно.</p>
-      </div>
-
-      <div class="menu-grid">
-        <figure id="page-11" class="menu-card"><img src="assets/menu/page-11.jpg" alt="Порционно" loading="lazy"><figcaption>Порционно</figcaption></figure>
-        <figure id="page-1" class="menu-card"><img src="assets/menu/page-01.jpg" alt="Чай классический" loading="lazy"><figcaption>Чай классический</figcaption></figure>
-        <figure id="page-2" class="menu-card"><img src="assets/menu/page-02.jpg" alt="Чай авторский" loading="lazy"><figcaption>Чай авторский</figcaption></figure>
-        <figure id="page-3" class="menu-card"><img src="assets/menu/page-03.jpg" alt="Чай авторский" loading="lazy"><figcaption>Чай авторский</figcaption></figure>
-        <figure id="page-4" class="menu-card"><img src="assets/menu/page-04.jpg" alt="Коктейли" loading="lazy"><figcaption>Коктейли</figcaption></figure>
-        <figure id="page-5" class="menu-card"><img src="assets/menu/page-05.jpg" alt="Коктейли" loading="lazy"><figcaption>Коктейли</figcaption></figure>
-        <figure id="page-6" class="menu-card"><img src="assets/menu/page-06.jpg" alt="Коктейли" loading="lazy"><figcaption>Коктейли</figcaption></figure>
-        <figure id="page-7" class="menu-card"><img src="assets/menu/page-07.jpg" alt="Коктейли" loading="lazy"><figcaption>Коктейли</figcaption></figure>
-        <figure id="page-8" class="menu-card"><img src="assets/menu/page-08.jpg" alt="Пиво стекло" loading="lazy"><figcaption>Пиво стекло</figcaption></figure>
-        <figure id="page-9" class="menu-card"><img src="assets/menu/page-09.jpg" alt="Снеки" loading="lazy"><figcaption>Снеки</figcaption></figure>
-        <figure id="page-10" class="menu-card"><img src="assets/menu/page-10.jpg" alt="Меню" loading="lazy"><figcaption>Меню</figcaption></figure>
-      </div>
-    </section>
-
-    <section class="section contacts" id="contacts">
-      <div class="contact-card main-contact">
-        <span>reservation</span>
-        <h2>Контакты</h2>
-        <p class="address">Владивосток, Аллилуева 12</p>
-        <div class="contact-list">
-          <a href="tel:+79020587674">☎ +7 902 058-76-74</a>
-          <a href="https://t.me/cherryhookah" target="_blank" rel="noopener">✈ Бронирование: @cherryhookah</a>
-          <a href="https://t.me/kalina_by_cherry" target="_blank" rel="noopener">✦ Telegram группа</a>
-          <a href="https://go.2gis.com/Qp5LK" target="_blank" rel="noopener">⌖ Открыть в 2ГИС</a>
-          <a href="https://yandex.ru/maps/-/CTaKf4j-" target="_blank" rel="noopener">⌖ Открыть в Яндекс Картах</a>
-        </div>
-      </div>
-
-      <div class="contact-card logo-card">
-        <img src="assets/brand/logo.jpg" alt="Cherry Hookah Lounge" />
-        <p>Cherry Hookah Lounge</p>
-        <a class="btn primary full" href="https://t.me/cherryhookah" target="_blank" rel="noopener">Забронировать столик</a>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <img src="assets/brand/logo.jpg" alt="Cherry Hookah Lounge" />
-    <p>Cherry Hookah Lounge · Kalina by Cherry</p>
-  </footer>
-
-  <div class="lightbox" aria-hidden="true" role="dialog" aria-label="Страница меню">
-    <button class="lightbox-close" type="button" aria-label="Закрыть">×</button>
-    <img src="" alt="Страница меню крупно" />
+    <div class="hero__meta" id="hero-meta">
+      <span>Аллилуева 12</span>
+      <span class="dot" aria-hidden="true">·</span>
+      <a id="hero-phone" href="tel:+79964239000">+7 996 423-90-00</a>
+    </div>
+    <div class="hero__maps" id="hero-maps" aria-label="Как добраться: обе точки Cherry"></div>
   </div>
+  <div class="ornament ornament--hero" aria-hidden="true"></div>
+</header>
 
-  <script src="script.js"></script>
+<nav class="tabs" id="tabs" aria-label="Категории меню">
+  <div class="nowbar" id="nowbar" aria-live="polite">
+    <span class="nowbar__icon" aria-hidden="true"></span>
+    <span class="nowbar__label">Вы в разделе</span>
+    <span class="nowbar__name" id="now-name">…</span>
+    <span class="nowbar__count" id="now-count"></span>
+  </div>
+  <div class="tabs__track" id="tabs-track" role="tablist">
+    <span class="tabs__placeholder" aria-hidden="true">Загрузка…</span>
+  </div>
+</nav>
+
+<main id="menu" class="menu" aria-live="polite">
+  <noscript>
+    <p class="notice">Для отображения меню включите JavaScript в браузере.</p>
+  </noscript>
+</main>
+
+<footer class="footer" id="contacts">
+  <div class="ornament ornament--footer" aria-hidden="true"></div>
+  <img class="footer__logo" src="assets/brand/mark-256.png" width="64" height="64" alt="" aria-hidden="true">
+  <p class="footer__brand">Cherry Hookah Lounge</p>
+  <p class="footer__tag">Kalina by Cherry</p>
+
+  <div class="footer__card" id="footer-venue"></div>
+
+  <p class="footer__label">Мы также здесь</p>
+  <div class="footer__card footer__card--muted" id="footer-other"></div>
+
+  <p class="footer__fine">Цены указаны в рублях и могут меняться. Возрастное ограничение 18+.</p>
+  <a class="footer__admin" href="admin.html" aria-label="Редактировать меню">·</a>
+</footer>
+
+<script src="js/app.js" defer></script>
 </body>
 </html>
