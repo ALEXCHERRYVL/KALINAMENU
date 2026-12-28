@@ -238,19 +238,92 @@
 
   /* ---------- Like Burst: сердце с искрами и счётчиком ---------- */
 
+  const LIKE_API = 'https://abacus.jasoncameron.dev';
+  const LIKE_NS = 'cherry-kalina-menu';
+  let likeToastTimer = 0;
+
+  /* Общий для всех кнопок предохранитель: не чаще одного запроса к Abacus
+     раз в 400 мс, иначе при 72 позициях легко получить 429 (лимит сервиса —
+     30 запросов за 10 секунд на IP). */
+  const likeQueue = [];
+  let likeQueueBusy = false;
+  let lastLikeRequestAt = 0;
+  let likePauseUntil = 0;
+  const LIKE_REQUEST_GAP = 400;
+
+  function enqueueLikeRequest(task, urgent, guard) {
+    return new Promise((resolve, reject) => {
+      const job = { task, resolve, reject, guard, urgent: !!urgent };
+      if (urgent) {
+        let i = 0;
+        while (i < likeQueue.length && likeQueue[i].urgent) i++;
+        likeQueue.splice(i, 0, job);
+      } else likeQueue.push(job);
+      runLikeQueue();
+    });
+  }
+
+  async function runLikeQueue() {
+    if (likeQueueBusy) return;
+    likeQueueBusy = true;
+    while (likeQueue.length) {
+      const job = likeQueue.shift();
+      if (job.guard && !job.guard()) { job.resolve(null); continue; }
+      const wait = Math.max(0, LIKE_REQUEST_GAP - (Date.now() - lastLikeRequestAt), likePauseUntil - Date.now());
+      if (wait) await new Promise((r) => setTimeout(r, wait));
+      lastLikeRequestAt = Date.now();
+      try {
+        const res = await job.task();
+        if (res && res.status === 429) likePauseUntil = Date.now() + 4000;
+        job.resolve(res);
+      }
+      catch (e) { job.reject(e); }
+    }
+    likeQueueBusy = false;
+  }
+
   function formatLikes(n) {
     try { return Number(n).toLocaleString('ru-RU'); } catch (e) { return String(n); }
   }
 
+  function pluralLikes(n) {
+    const m100 = n % 100;
+    const m10 = n % 10;
+    if (m100 >= 11 && m100 <= 14) return 'лайков';
+    if (m10 === 1) return 'лайк';
+    if (m10 >= 2 && m10 <= 4) return 'лайка';
+    return 'лайков';
+  }
+
+  function showLikeToast(text, isError) {
+    let t = document.getElementById('like-toast');
+    if (!t) {
+      t = el('div', 'like-toast');
+      t.id = 'like-toast';
+      t.setAttribute('role', 'status');
+      t.setAttribute('aria-live', 'polite');
+      document.body.appendChild(t);
+    }
+    t.textContent = text;
+    t.className = 'like-toast is-visible' + (isError ? ' like-toast--error' : '');
+    clearTimeout(likeToastTimer);
+    likeToastTimer = setTimeout(() => { t.classList.remove('is-visible'); }, isError ? 4500 : 2300);
+  }
+
   function createLikeButton(item) {
     const base = Number.isFinite(Number(item.likes)) ? Math.max(0, Math.round(Number(item.likes))) : 0;
-    const key = 'cherry.like.' + item.id;
+    const key = 'cherry.likes.v2.' + item.id;
+    const upKey = item.id + '-up';
+    const downKey = item.id + '-down';
     const COLORS = ['#FF4D6D', '#FF9F0A', '#FFD23F', '#34D17A', '#3EC9FF', '#C69BFF', '#FF6AD5', '#FF4D6D'];
     const NUM_H = 20;
     const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('fx-off');
 
     let on = false;
-    try { on = localStorage.getItem(key) === '1'; } catch (e) {}
+    try {
+      on = localStorage.getItem(key) === '1';
+      localStorage.removeItem('cherry.like.' + item.id); // старый локальный ключ больше не используется
+    } catch (e) {}
 
     const btn = el('button', 'like like--menu');
     btn.type = 'button';
@@ -274,8 +347,10 @@
 
     const num = el('span', 'like__num');
     const col = el('span', 'like__col');
-    col.appendChild(el('b', null, formatLikes(base)));
-    col.appendChild(el('b', null, formatLikes(base + 1)));
+    const rowA = el('b', null, '\u2026');
+    const rowB = el('b', null, '\u2026');
+    col.appendChild(rowA);
+    col.appendChild(rowB);
     num.appendChild(col);
     btn.appendChild(num);
 
@@ -288,14 +363,33 @@
 
     const H = { x: 1, v: 0, t: 1, k: 520, c: 13 };
     const F = { x: on ? 1 : 0, v: 0, t: on ? 1 : 0, k: 300, c: 26 };
-    const N = { x: on ? 1 : 0, v: 0, t: on ? 1 : 0, k: 260, c: 20 };
     let bt = 9;
     let raf = 0;
     let last = 0;
+    let displayed = null;
+    let roll = null;
+    let serverSeen = false;
+    let lastServerAt = 0;
+    let upVal = base;
+    let downVal = 0;
+    let pending = false;
+    let stateVersion = 0;
+    let pollTimer = 0;
+    let refreshBusy = false;
+    let active = false;
+    let fallbackTimer = 0;
 
-    function setLabel() {
-      const n = base + (on ? 1 : 0);
-      btn.setAttribute('aria-label', (on ? 'Убрать лайк' : 'Поставить лайк') + ': ' + item.name + ', ' + formatLikes(n));
+    function setRows(a, b) {
+      rowA.textContent = formatLikes(a);
+      rowB.textContent = formatLikes(b);
+    }
+
+    function updateLabel() {
+      if (displayed === null) {
+        btn.setAttribute('aria-label', (on ? 'Убрать лайк' : 'Поставить лайк') + ': ' + item.name);
+        return;
+      }
+      btn.setAttribute('aria-label', (on ? 'Убрать лайк' : 'Поставить лайк') + ': ' + item.name + ', ' + formatLikes(displayed) + ' ' + pluralLikes(displayed));
     }
 
     function step(s, dt) {
@@ -304,7 +398,7 @@
       s.x += s.v * dt;
     }
 
-    function render() {
+    function renderFx() {
       const sq = H.x;
       heart.style.transform = 'scale(' + (sq * (2 - Math.min(sq, 1.15))).toFixed(4) + ',' + sq.toFixed(4) + ')';
       const f = Math.max(0, Math.min(1, F.x));
@@ -318,7 +412,39 @@
         d.style.opacity = k >= 1 ? '0' : (1 - k * k).toFixed(3);
         d.style.transform = 'translate(' + (Math.cos(a) * r).toFixed(2) + 'px,' + (Math.sin(a) * r).toFixed(2) + 'px) scale(' + (1 - 0.7 * k).toFixed(3) + ')';
       });
-      col.style.transform = 'translateY(' + (-NUM_H * N.x).toFixed(2) + 'px)';
+    }
+
+    function finishRoll() {
+      if (!roll) return;
+      displayed = roll.to;
+      roll = null;
+      setRows(displayed, displayed);
+      col.style.transform = 'translateY(0px)';
+      updateLabel();
+    }
+
+    function showInstant(n) {
+      roll = null;
+      displayed = n;
+      setRows(n, n);
+      col.style.transform = 'translateY(0px)';
+      updateLabel();
+    }
+
+    function ensureFrame() {
+      if (raf || reduceMotion()) return;
+      last = 0;
+      raf = requestAnimationFrame(frame);
+    }
+
+    function rollTo(n) {
+      if (displayed === null || reduceMotion()) { showInstant(n); return; }
+      finishRoll();
+      if (displayed === n) return;
+      setRows(displayed, n);
+      roll = { from: displayed, to: n, start: 0, dur: 340 };
+      col.style.transform = 'translateY(0px)';
+      ensureFrame();
     }
 
     function frame(now) {
@@ -328,40 +454,228 @@
       for (let i = 0; i < 4; i++) {
         step(H, dt / 4);
         step(F, dt / 4);
-        step(N, dt / 4);
+      }
+      if (roll) {
+        if (!roll.start) roll.start = now;
+        const p = Math.min(1, Math.max(0, (now - roll.start) / roll.dur));
+        const e = 1 - Math.pow(1 - p, 3);
+        col.style.transform = 'translateY(' + (-NUM_H * e).toFixed(2) + 'px)';
+        if (p >= 1) finishRoll();
       }
       bt += dt;
-      render();
+      renderFx();
       const moving = Math.abs(H.x - H.t) > 0.001 || Math.abs(H.v) > 0.001 ||
         Math.abs(F.x - F.t) > 0.001 || Math.abs(F.v) > 0.001 ||
-        Math.abs(N.x - N.t) > 0.001 || Math.abs(N.v) > 0.001 || bt < 0.6;
+        !!roll || bt < 0.6;
       if (moving && !reduceMotion()) raf = requestAnimationFrame(frame);
-      else { raf = 0; last = 0; }
+      else {
+        raf = 0; last = 0;
+        if (roll) finishRoll();
+        if (reduceMotion()) {
+          H.x = H.t; H.v = 0;
+          F.x = F.t; F.v = 0;
+        }
+        renderFx();
+      }
     }
 
-    btn.addEventListener('click', () => {
-      on = !on;
+    async function apiFetch(url) {
+      const ctl = new AbortController();
+      const timer = setTimeout(() => ctl.abort(), 8000);
+      try { return await fetch(url, { cache: 'no-store', signal: ctl.signal }); }
+      finally { clearTimeout(timer); }
+    }
+
+    async function getCounter(counterKey) {
+      try {
+        const r = await enqueueLikeRequest(
+          () => apiFetch(LIKE_API + '/get/' + LIKE_NS + '/' + encodeURIComponent(counterKey)),
+          false,
+          () => active
+        );
+        if (!r) return { ok: false };
+        if (r.status === 404) return { ok: true, value: 0 };
+        if (!r.ok) return { ok: false };
+        const j = await r.json();
+        const v = Number(j && j.value);
+        return Number.isFinite(v) ? { ok: true, value: Math.max(0, Math.round(v)) } : { ok: false };
+      } catch (e) { return { ok: false }; }
+    }
+
+    function applyServerValues() {
+      const total = Math.max(0, upVal - downVal);
+      const first = !serverSeen;
+      serverSeen = true;
+      lastServerAt = Date.now();
+      btn.classList.remove('is-stale');
+      if (pending) return;
+      if (first) showInstant(total);
+      else rollTo(total);
+    }
+
+    async function refreshCounters() {
+      if (refreshBusy) return;
+      if (!active || pending) return;
+      refreshBusy = true;
+      const ver = stateVersion;
+      try {
+        const [a, b] = await Promise.all([getCounter(upKey), getCounter(downKey)]);
+        if (a.ok && b.ok) {
+          if (ver === stateVersion && !pending && active) {
+            upVal = a.value;
+            downVal = b.value;
+            applyServerValues();
+          }
+        } else if (active) {
+          btn.classList.add('is-stale');
+        }
+      } finally { refreshBusy = false; }
+    }
+
+    function startPolling() {
+      if (pollTimer) return;
+      pollTimer = setInterval(() => {
+        if (!active || pending || document.visibilityState !== 'visible') return;
+        if (navigator.onLine === false) return;
+        refreshCounters();
+      }, 20000);
+    }
+
+    function activate() {
+      if (active) return;
+      active = true;
+      startPolling();
+      if (!serverSeen) {
+        refreshCounters();
+        clearTimeout(fallbackTimer);
+        fallbackTimer = setTimeout(() => {
+          if (active && !serverSeen && displayed === null) {
+            showInstant(base);
+            btn.classList.add('is-stale');
+          }
+        }, 8000);
+      } else if (Date.now() - lastServerAt > 5000) {
+        refreshCounters();
+      }
+    }
+
+    function deactivate() {
+      if (!active) return;
+      active = false;
+      if (pollTimer) { clearInterval(pollTimer); pollTimer = 0; }
+      clearTimeout(fallbackTimer);
+    }
+
+    btn.addEventListener('click', async () => {
+      if (pending) return;
+      const shown = roll ? roll.to : (displayed === null ? base : displayed);
+      const snapshot = { on, displayed: shown };
+      const next = !on;
+      stateVersion++;
+      on = next;
+      pending = true;
+      btn.setAttribute('aria-busy', 'true');
       btn.setAttribute('aria-pressed', on ? 'true' : 'false');
       btn.classList.toggle('is-liked', on);
-      try { localStorage.setItem(key, on ? '1' : '0'); } catch (e) {}
-      setLabel();
+      try { localStorage.setItem(key, next ? '1' : '0'); } catch (e) {}
 
-      if (on) { H.x = 0.6; H.v = 9; F.t = 1; N.t = 1; bt = 0; }
-      else { H.x = 0.85; H.v = 3; F.t = 0; N.t = 0; bt = 9; }
+      const optimistic = Math.max(0, shown + (next ? 1 : -1));
+      if (displayed === null) showInstant(optimistic); else rollTo(optimistic);
 
+      if (next) { H.x = 0.6; H.v = 9; F.t = 1; bt = 0; }
+      else { H.x = 0.85; H.v = 3; F.t = 0; bt = 9; }
+      updateLabel();
       if (reduceMotion()) {
         H.x = H.t; H.v = 0;
         F.x = F.t; F.v = 0;
-        N.x = N.t; N.v = 0;
-        render();
-        return;
+        bt = 9;
+        renderFx();
+      } else {
+        renderFx();
+        ensureFrame();
       }
-      render();
-      if (!raf) { last = 0; raf = requestAnimationFrame(frame); }
+
+      try {
+        const r = await enqueueLikeRequest(
+          () => apiFetch(LIKE_API + '/hit/' + LIKE_NS + '/' + encodeURIComponent(next ? upKey : downKey)),
+          true
+        );
+        if (!r.ok) throw new Error(r.status === 429 ? 'rate' : 'HTTP ' + r.status);
+        const j = await r.json();
+        const v = Number(j && j.value);
+        if (!Number.isFinite(v)) throw new Error('bad counter response');
+        if (next) upVal = Math.max(upVal, Math.round(v));
+        else downVal = Math.max(downVal, Math.round(v));
+        pending = false;
+        stateVersion++;
+        on = next;
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        btn.classList.toggle('is-liked', on);
+        serverSeen = true;
+        lastServerAt = Date.now();
+        btn.removeAttribute('aria-busy');
+        try { localStorage.setItem(key, next ? '1' : '0'); } catch (e) {}
+        btn.classList.remove('is-stale');
+        const total = Math.max(0, upVal - downVal);
+        applyServerValues();
+        showLikeToast((next ? 'Лайк учтён · всего ' : 'Лайк снят · всего ') + formatLikes(total) + ' ' + pluralLikes(total), false);
+      } catch (err) {
+        pending = false;
+        stateVersion++;
+        btn.removeAttribute('aria-busy');
+        on = snapshot.on;
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        btn.classList.toggle('is-liked', on);
+        H.x = H.t = 1; H.v = 0;
+        F.x = F.t = on ? 1 : 0; F.v = 0;
+        bt = 9;
+        renderFx();
+        showInstant(snapshot.displayed);
+        try { localStorage.setItem(key, snapshot.on ? '1' : '0'); } catch (e) {}
+        showLikeToast(err && err.message === 'rate'
+          ? 'Слишком много запросов. Попробуйте через несколько секунд'
+          : 'Не удалось сохранить лайк. Проверьте соединение', true);
+        setTimeout(() => { if (active) refreshCounters(); }, 600);
+      }
     });
 
-    setLabel();
-    render();
+    window.addEventListener('storage', (e) => {
+      if (pending) return;
+      if (e.key !== key && e.key !== null) return;
+      let next = false;
+      try { next = localStorage.getItem(key) === '1'; } catch (err) {}
+      if (next === on) return;
+      on = next;
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.classList.toggle('is-liked', on);
+      H.x = H.t = 1; H.v = 0;
+      F.x = F.t = on ? 1 : 0; F.v = 0;
+      bt = 9;
+      renderFx();
+      updateLabel();
+      setTimeout(() => { if (active) refreshCounters(); }, 300);
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (!active) return;
+      if (document.visibilityState === 'visible') refreshCounters();
+    });
+    window.addEventListener('online', () => { if (active) refreshCounters(); });
+
+    updateLabel();
+    setRows('\u2026', '\u2026');
+    renderFx();
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) activate();
+          else deactivate();
+        }
+      }, { rootMargin: '80px 0px', threshold: 0.01 });
+      io.observe(btn);
+    } else {
+      activate();
+    }
     return btn;
   }
 
