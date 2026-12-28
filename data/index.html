@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0D0808">
+<title>Меню · Cherry Hookah Lounge</title>
+<meta name="description" content="Меню Cherry Hookah Lounge — Kalina by Cherry. Владивосток, Аллилуева 12.">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/png" href="assets/brand/mark-256.png">
+<link rel="apple-touch-icon" href="assets/brand/mark-256.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Меню · Cherry Hookah Lounge">
+<meta property="og:description" content="Авторские коктейли, чай, кальянный лаунж. Владивосток, Аллилуева 12.">
+<meta property="og:image" content="assets/venue/lounge-1080.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="preload" as="image" href="assets/brand/mark-256.png">
+<link rel="preload" as="image" href="assets/venue/lounge-1080.webp" imagesrcset="assets/venue/lounge-720.webp 720w, assets/venue/lounge-1080.webp 1080w" imagesizes="100vw">
+<link rel="stylesheet" href="css/styles.css">
+<script>
+/* Применяем сохранённые на устройстве настройки эффектов ещё до отрисовки, чтобы не было мигания */
+(function () {
+  try {
+    var root = document.documentElement;
+    if (localStorage.getItem('cherry.fx.enabled') === '0') root.classList.add('fx-off');
+    var v = parseFloat(localStorage.getItem('cherry.fx.intensity'));
+    if (isFinite(v)) root.style.setProperty('--fx', String(Math.max(0, Math.min(1, v))));
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+
+<a class="skip" href="#menu">К меню</a>
+
+<div class="smoke" aria-hidden="true">
+  <span class="smoke__puff"></span>
+  <span class="smoke__puff"></span>
+  <span class="smoke__puff"></span>
+  <span class="smoke__puff"></span>
+</div>
+
+<header class="hero" id="top">
+  <img class="hero__photo" src="assets/venue/lounge-1080.webp" srcset="assets/venue/lounge-720.webp 720w, assets/venue/lounge-1080.webp 1080w" sizes="100vw" width="1080" height="1372" alt="" aria-hidden="true" fetchpriority="high" decoding="async">
+  <div class="hero__glow" aria-hidden="true"></div>
+
+  <button class="fx-toggle" id="fx-toggle" type="button" role="switch" aria-checked="true">
+    <span class="fx-toggle__track" aria-hidden="true"><span class="fx-toggle__thumb"></span></span>
+    <span class="fx-toggle__label">Эффекты</span>
+  </button>
+
+  <div class="hero__inner">
+    <img class="hero__logo" src="assets/brand/mark-256.png" width="96" height="96" alt="Cherry Hookah Lounge">
+    <h1 class="hero__title">Cherry</h1>
+    <p class="hero__subtitle">Hookah Lounge</p>
+    <p class="hero__venue" id="venue-line">Kalina by Cherry · Владивосток</p>
+    <div class="hero__actions">
+      <a class="btn btn--primary" id="btn-book" href="https://t.me/cherryhookah" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.3 18.6 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6.1 13.1l-5-1.6C0 11.2 0 10.6 1.2 10.1L20.5 2.7c.9-.3 1.6.2 1.4 1.6Z"/></svg>
+        Забронировать столик
+      </a>
+    </div>
+    <div class="hero__meta" id="hero-meta">
+      <span>Аллилуева 12</span>
+      <span class="dot" aria-hidden="true">·</span>
+      <a id="hero-phone" href="tel:+79964239000">+7 996 423-90-00</a>
+    </div>
+    <div class="hero__maps" id="hero-maps" aria-label="Как добраться: обе точки Cherry"></div>
+  </div>
+  <div class="ornament ornament--hero" aria-hidden="true"></div>
+</header>
+
+<nav class="tabs" id="tabs" aria-label="Категории меню">
+  <div class="nowbar" id="nowbar" aria-live="polite">
+    <span class="nowbar__icon" aria-hidden="true"></span>
+    <span class="nowbar__label">Вы в разделе</span>
+    <span class="nowbar__name" id="now-name">…</span>
+    <span class="nowbar__count" id="now-count"></span>
+  </div>
+  <div class="tabs__track" id="tabs-track" role="tablist">
+    <span class="tabs__placeholder" aria-hidden="true">Загрузка…</span>
+  </div>
+</nav>
+
+<main id="menu" class="menu" aria-live="polite">
+  <noscript>
+    <p class="notice">Для отображения меню включите JavaScript в браузере.</p>
+  </noscript>
+</main>
+
+<footer class="footer" id="contacts">
+  <div class="ornament ornament--footer" aria-hidden="true"></div>
+  <img class="footer__logo" src="assets/brand/mark-256.png" width="64" height="64" alt="" aria-hidden="true">
+  <p class="footer__brand">Cherry Hookah Lounge</p>
+  <p class="footer__tag">Kalina by Cherry</p>
+
+  <div class="footer__card" id="footer-venue"></div>
+
+  <p class="footer__label">Мы также здесь</p>
+  <div class="footer__card footer__card--muted" id="footer-other"></div>
+
+  <p class="footer__fine">Цены указаны в рублях и могут меняться. Возрастное ограничение 18+.</p>
+  <a class="footer__admin" href="admin.html" aria-label="Редактировать меню">·</a>
+</footer>
+
+<script src="js/app.js" defer></script>
+</body>
+</html>
