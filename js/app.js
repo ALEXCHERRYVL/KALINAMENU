@@ -701,7 +701,6 @@
   let cartState = [];
   let cartControls = new Map();
   let cartUi = null;
-  let cartVenue = {};
 
   function readStoredCart() {
     try {
@@ -840,8 +839,6 @@
 
   function openCart() {
     if (!cartUi) return;
-    cartUi.status.textContent = '';
-    cartUi.status.classList.remove('is-error');
     if (typeof cartUi.drawer.showModal === 'function') {
       if (!cartUi.drawer.open) cartUi.drawer.showModal();
     } else {
@@ -884,8 +881,6 @@
     cartUi.foot.hidden = !has;
     cartUi.titleCount.textContent = has ? count + ' шт.' : '';
     cartUi.total.textContent = formatCartMoney(total);
-    cartUi.status.textContent = '';
-    cartUi.status.classList.remove('is-error');
 
     if (!has) {
       cartUi.body.replaceChildren(buildEmptyCart());
@@ -952,58 +947,25 @@
     focusCartAction(id, action);
   }
 
-  function orderText() {
-    const lines = ['Заказ из меню ' + (cartVenue.name || 'Cherry Hookah Lounge'), ''];
-    cartState.forEach((entry) => {
-      const item = cartCatalog.get(entry.id);
-      if (!item) return;
-      lines.push('• ' + cartItemTitle(item) + ' × ' + entry.qty + ' — ' + formatCartMoney(item.price * entry.qty));
+  function clearCart() {
+    if (!cartUi || !cartState.length) return;
+    cartState = [];
+    saveCart();
+    updateCartUI();
+    requestAnimationFrame(() => {
+      if (!cartUi) return;
+      const next = cartUi.body.querySelector('.cart-empty__btn') || cartUi.closeBtn;
+      next.focus({ preventScroll: true });
     });
-    lines.push('', 'Итого: ' + formatCartMoney(cartTotals().total));
-    return lines.join('\n');
   }
 
-  async function copyText(text) {
-    let ok = false;
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        await navigator.clipboard.writeText(text);
-        ok = true;
-      }
-    } catch (e) {}
-    if (ok) return true;
-    try {
-      const area = document.createElement('textarea');
-      area.value = text;
-      area.setAttribute('readonly', '');
-      area.style.position = 'fixed';
-      area.style.left = '-9999px';
-      document.body.appendChild(area);
-      area.select();
-      area.setSelectionRange(0, area.value.length);
-      ok = document.execCommand('copy');
-      area.remove();
-    } catch (e) { ok = false; }
-    return ok;
-  }
-
-  async function copyCartOrder() {
-    if (!cartUi || !cartTotals().count) return;
-    const ok = await copyText(orderText());
-    cartUi.status.classList.toggle('is-error', !ok);
-    cartUi.status.textContent = ok
-      ? 'Заказ скопирован. Вставьте его в чат Telegram или покажите официанту.'
-      : 'Не удалось скопировать автоматически. Покажите список заказа официанту или отправьте его вручную.';
-  }
-
-  function setupCart(categories, venue) {
+  function setupCart(categories) {
     cartCatalog = new Map();
     categories.forEach((cat) => {
       (cat.items || []).forEach((item) => {
         if (item && item.id != null) cartCatalog.set(String(item.id), item);
       });
     });
-    cartVenue = venue || {};
     const stored = readStoredCart();
     cartState = normalizeCart(stored);
     if (JSON.stringify(stored) !== JSON.stringify(cartState)) saveCart();
@@ -1013,28 +975,21 @@
     const body = document.getElementById('cart-body');
     const foot = document.getElementById('cart-foot');
     const closeBtn = document.getElementById('cart-close');
-    const copyBtn = document.getElementById('cart-copy');
-    if (!drawer || !fab || !body || !foot || !closeBtn || !copyBtn) return;
+    const clearBtn = document.getElementById('cart-clear');
+    if (!drawer || !fab || !body || !foot || !closeBtn || !clearBtn) return;
 
     cartControls = new Map();
     cartUi = {
-      drawer, fab, body, foot, closeBtn, copyBtn,
+      drawer, fab, body, foot, closeBtn, clearBtn,
       fabCount: document.getElementById('cart-fab-count'),
       fabTotal: document.getElementById('cart-fab-total'),
       titleCount: document.getElementById('cart-title-count'),
-      total: document.getElementById('cart-total'),
-      status: document.getElementById('cart-status'),
-      telegram: document.getElementById('cart-telegram')
+      total: document.getElementById('cart-total')
     };
-    if (cartUi.telegram) {
-      const telegram = String(cartVenue.telegram || '').trim();
-      cartUi.telegram.hidden = !telegram;
-      if (telegram) cartUi.telegram.href = 'https://t.me/' + telegram;
-    }
 
     fab.addEventListener('click', openCart);
     closeBtn.addEventListener('click', closeCart);
-    copyBtn.addEventListener('click', copyCartOrder);
+    clearBtn.addEventListener('click', clearCart);
     body.addEventListener('click', onCartBodyClick);
     drawer.addEventListener('click', (event) => { if (event.target === drawer) closeCart(); });
     drawer.addEventListener('close', () => { document.documentElement.classList.remove('cart-open'); });
@@ -1380,7 +1335,7 @@
       if (hero) renderAmbience(hero, 'hero');
       const cats = (data.categories || []).filter((c) => (c.items || []).some((i) => i.available !== false));
       renderTabs(cats);
-      setupCart(cats, data.venue || {});
+      setupCart(cats);
       renderMenu(cats);
       setupReveal();
       setupScrollSpy();
