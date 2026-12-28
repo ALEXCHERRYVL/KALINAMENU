@@ -26,6 +26,7 @@
     classics:        { type: 'petals', count: 10 },
     'tea-classic':   { type: 'petals', count: 9 },
     'tea-signature': { type: 'petals', count: 10 },
+    chocolate:       { type: 'petals', count: 9 },
     coffee:          { type: 'petals', count: 9 },
     beer:            { type: 'petals', count: 10 },
     shots:           { type: 'petals', count: 9 },

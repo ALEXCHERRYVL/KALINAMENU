@@ -1,5 +1,5 @@
 {
-  "version": 11,
+  "version": 12,
   "updated": "2026-12-29",
   "theme": {
     "accent": "#C8102E",
@@ -409,15 +409,10 @@
           "name": "Ягодный",
           "desc": "Насыщенный чай с малиной, чёрной смородиной и клюквой, яркий ягодный вкус и аромат",
           "price": 550,
-          "badges": [
-            "hit",
-            "signature"
-          ],
+          "badges": [],
           "image": null,
           "available": true,
-          "likeable": true,
-          "volume": "",
-          "soldOut": false
+          "likeable": true
         },
         {
           "id": "ta7",
@@ -444,30 +439,97 @@
           "name": "Байкал",
           "desc": "Ароматный чай с байкальскими травами, шишкой, лимоном и мёдом, глубокий таёжный вкус",
           "price": 550,
-          "badges": [
-            "hit",
-            "signature"
-          ],
+          "badges": [],
           "image": null,
           "available": true,
-          "likeable": true,
-          "volume": "",
-          "soldOut": false
+          "likeable": true
         },
         {
           "id": "ta10",
           "name": "Цитрусовый",
           "desc": "Ароматный чай с лимоном, апельсином и мёдом, яркий цитрусовый вкус и лёгкая сладость",
           "price": 550,
-          "badges": [
-            "hit",
-            "signature"
-          ],
+          "badges": [],
           "image": null,
           "available": true,
-          "likeable": true,
-          "volume": "",
-          "soldOut": false
+          "likeable": true
+        }
+      ]
+    },
+    {
+      "id": "chocolate",
+      "name": "Шоколад",
+      "note": "Шоколад к чаю и кофе",
+      "items": [
+        {
+          "id": "ch1",
+          "name": "Сникерс",
+          "desc": "",
+          "price": 200,
+          "badges": [],
+          "image": null,
+          "available": true,
+          "likeable": true
+        },
+        {
+          "id": "ch2",
+          "name": "Марс",
+          "desc": "",
+          "price": 200,
+          "badges": [],
+          "image": null,
+          "available": true,
+          "likeable": true
+        },
+        {
+          "id": "ch3",
+          "name": "Твикс",
+          "desc": "",
+          "price": 200,
+          "badges": [],
+          "image": null,
+          "available": true,
+          "likeable": true
+        },
+        {
+          "id": "ch4",
+          "name": "Баунти",
+          "desc": "",
+          "price": 200,
+          "badges": [],
+          "image": null,
+          "available": true,
+          "likeable": true
+        },
+        {
+          "id": "ch5",
+          "name": "Милкивей",
+          "desc": "",
+          "price": 200,
+          "badges": [],
+          "image": null,
+          "available": true,
+          "likeable": true
+        },
+        {
+          "id": "ch6",
+          "name": "Пикник",
+          "desc": "",
+          "price": 200,
+          "badges": [],
+          "image": null,
+          "available": true,
+          "likeable": true
+        },
+        {
+          "id": "ch7",
+          "name": "Риттер Спорт",
+          "desc": "",
+          "price": 500,
+          "badges": [],
+          "image": null,
+          "available": true,
+          "likeable": true
         }
       ]
     },
